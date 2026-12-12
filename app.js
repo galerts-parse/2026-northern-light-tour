@@ -195,7 +195,7 @@ function initItineraryMap(itineraryData) {
     
     const popupContent = `
       <div style="font-family:sans-serif; padding:5px;">
-        <strong style="color:#0f172a; font-size:14px;">Day ${day.day}: ${day.title}</strong><br/>
+        <strong style="color:#0f172a; font-size:14px;">Day ${day.day} &bull; ${day.date}: ${day.title}</strong><br/>
         <span style="color:#64748b; font-size:12px;"><i class="fa-solid fa-location-dot"></i> ${day.location}</span><br/>
         <div style="margin-top:6px; font-size:12px;">
           <strong>Hotel:</strong> ${day.hotel}<br/>
@@ -254,7 +254,7 @@ function renderTourPackageView(payload, activeRoute) {
   if (navContainer) {
     itineraryData.forEach(d => {
       const li = document.createElement('li');
-      li.innerHTML = `<a href="#day-${d.day}">Day ${d.day}: ${d.location.split(',')[0]}</a>`;
+      li.innerHTML = `<a href="#day-${d.day}">Day ${d.day} &bull; ${d.date} &mdash; ${d.location.split(',')[0]}</a>`;
       navContainer.appendChild(li);
     });
     const extraLi1 = document.createElement('li');
@@ -593,7 +593,7 @@ function renderTourPackageView(payload, activeRoute) {
     const foodHtml = `
       <div class="info-block" style="background: #fff7ed; border: 1px solid #fed7aa; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 12px 16px;">
         <div style="color: #c2410c; font-weight: 600; font-size: 0.9rem;">
-          <i class="fa-solid fa-utensils" style="margin-right: 6px;"></i> <strong>Day ${d.day} Dining Guide:</strong> Comfort Eats, Upscale & Fine Dining options available on the FOOD! page.
+          <i class="fa-solid fa-utensils" style="margin-right: 6px;"></i> <strong>Day ${d.day} (${d.date}) Dining Guide:</strong> Comfort Eats, Upscale & Fine Dining options available on the FOOD! page.
         </div>
         <a href="food.html#day-${d.day}" class="action-btn orange" style="font-size: 12px; padding: 6px 14px; text-decoration: none; font-weight: 700; flex-shrink: 0; box-shadow: 0 1px 3px rgba(234,88,12,0.2);">
           <i class="fa-solid fa-utensils"></i> Open Day ${d.day} FOOD! Options &rarr;
