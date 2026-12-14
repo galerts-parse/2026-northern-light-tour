@@ -160,15 +160,18 @@ function renderCurrentRoute() {
   }
 }
 
-// Helper: Collect unbooked hotels, modifications, and unbooked tour slots for a route
+// Helper: Collect unbooked hotels, pending/modify requests, and unbooked tour slots for a route
 function getUnbookedSummary(itineraryData) {
   const unbookedHotels = [];
+  const pendingHotels = [];
   const modifyHotels = [];
   const unbookedTours = [];
 
   (itineraryData || []).forEach(d => {
     if (d.hotelStatus === 'unbooked') {
       unbookedHotels.push(d);
+    } else if (d.hotelStatus === 'pending') {
+      pendingHotels.push(d);
     } else if (d.hotelStatus === 'modify') {
       modifyHotels.push(d);
     }
@@ -179,7 +182,7 @@ function getUnbookedSummary(itineraryData) {
     });
   });
 
-  return { unbookedHotels, modifyHotels, unbookedTours };
+  return { unbookedHotels, pendingHotels, modifyHotels, unbookedTours };
 }
 
 // Map & Itinerary Application Logic for index.html
@@ -204,21 +207,24 @@ function initItineraryMap(itineraryData) {
     attribution: '&copy; OpenStreetMap contributors'
   }).addTo(map);
 
-  const { unbookedHotels, modifyHotels, unbookedTours } = getUnbookedSummary(itineraryData);
-  if (listElem && (unbookedHotels.length || modifyHotels.length || unbookedTours.length)) {
+  const { unbookedHotels, pendingHotels, modifyHotels, unbookedTours } = getUnbookedSummary(itineraryData);
+  if (listElem && (unbookedHotels.length || pendingHotels.length || modifyHotels.length || unbookedTours.length)) {
     const summaryBox = document.createElement('div');
-    summaryBox.style.cssText = 'background:#fef2f2; border:1px solid #fca5a5; border-radius:10px; padding:10px 12px; margin-bottom:10px; font-size:12px; color:#991b1b;';
+    summaryBox.style.cssText = 'background:#fffbeb; border:1px solid #fcd34d; border-radius:10px; padding:10px 12px; margin-bottom:10px; font-size:12px; color:#78350f;';
     const lines = [];
     if (unbookedHotels.length) {
-      lines.push(`<div><strong>⚠️ Hotels Not Booked (${unbookedHotels.length} nights):</strong> ${unbookedHotels.map(d => `Day ${d.day} ${d.location.split(',')[0]} (${d.date})`).join(', ')}</div>`);
+      lines.push(`<div style="color:#991b1b;"><strong>⚠️ Hotels Not Booked (${unbookedHotels.length}):</strong> ${unbookedHotels.map(d => `Day ${d.day} ${d.location.split(',')[0]} (${d.date})`).join(', ')}</div>`);
+    }
+    if (pendingHotels.length) {
+      lines.push(`<div style="margin-top:4px; color:#92400e;"><strong>⏳ Awaiting Host Approval:</strong> ${pendingHotels.map(d => `Day ${d.day} ${d.location.split(',')[0]} (${d.date})`).join(', ')}</div>`);
     }
     if (modifyHotels.length) {
-      lines.push(`<div style="margin-top:4px; color:#92400e;"><strong>✏️ Modify Booking:</strong> ${modifyHotels.map(d => `Day ${d.day} ${d.location.split(',')[0]} (${d.date}) — before Dec 16, 3 PM`).join(', ')}</div>`);
+      lines.push(`<div style="margin-top:4px; color:#92400e;"><strong>✏️ Change Sent (Awaiting Host):</strong> ${modifyHotels.map(d => `Day ${d.day} ${d.location.split(',')[0]} (${d.date})`).join(', ')}</div>`);
     }
     if (unbookedTours.length) {
-      lines.push(`<div style="margin-top:4px; color:#9a3412;"><strong>🎟️ Slots To Book (${unbookedTours.length}):</strong> ${unbookedTours.map(t => `Day ${t.day}: ${t.item}`).join(' • ')}</div>`);
+      lines.push(`<div style="margin-top:4px; color:#9a3412;"><strong>🎟️ Slots Still To Book (${unbookedTours.length}):</strong> ${unbookedTours.map(t => `Day ${t.day}: ${t.item}`).join(' • ')}</div>`);
     }
-    summaryBox.innerHTML = `<div style="font-weight:700; margin-bottom:4px;"><i class="fa-solid fa-triangle-exclamation"></i> Action Needed — Not Yet Booked</div>${lines.join('')}`;
+    summaryBox.innerHTML = `<div style="font-weight:700; margin-bottom:4px;"><i class="fa-solid fa-bell"></i> Action Needed — Pending & Unbooked</div>${lines.join('')}`;
     listElem.appendChild(summaryBox);
   }
 
@@ -245,8 +251,10 @@ function initItineraryMap(itineraryData) {
     
     const popupStatusBadge = day.hotelStatus === 'unbooked'
       ? '<span style="background:#fee2e2; color:#b91c1c; padding:2px 6px; border-radius:999px; font-size:10px; font-weight:700;">⚠️ HOTEL NOT BOOKED</span>'
+      : day.hotelStatus === 'pending'
+      ? '<span style="background:#fef3c7; color:#b45309; padding:2px 6px; border-radius:999px; font-size:10px; font-weight:700;">⏳ PENDING HOST</span>'
       : day.hotelStatus === 'modify'
-      ? '<span style="background:#fef3c7; color:#b45309; padding:2px 6px; border-radius:999px; font-size:10px; font-weight:700;">✏️ MODIFY BEFORE DEC 16</span>'
+      ? '<span style="background:#fef3c7; color:#b45309; padding:2px 6px; border-radius:999px; font-size:10px; font-weight:700;">✏️ CHANGE SENT</span>'
       : '<span style="background:#dcfce7; color:#15803d; padding:2px 6px; border-radius:999px; font-size:10px; font-weight:700;">✅ CONFIRMED</span>';
 
     const popupContent = `
@@ -268,13 +276,14 @@ function initItineraryMap(itineraryData) {
       const item = document.createElement('div');
       let itemClass = 'day-item';
       if (day.hotelStatus === 'unbooked') itemClass += ' unbooked';
-      else if (day.hotelStatus === 'modify') itemClass += ' modify';
+      else if (day.hotelStatus === 'modify' || day.hotelStatus === 'pending') itemClass += ' modify';
       else if (hasUnbookedTour) itemClass += ' tour-unbooked';
       item.className = itemClass;
 
       const pills = [];
       if (day.hotelStatus === 'unbooked') pills.push('<span class="status-pill unbooked">⚠️ Hotel Not Booked</span>');
-      else if (day.hotelStatus === 'modify') pills.push('<span class="status-pill modify">✏️ Modify &lt; Dec 16</span>');
+      else if (day.hotelStatus === 'pending') pills.push('<span class="status-pill modify">⏳ Pending Host</span>');
+      else if (day.hotelStatus === 'modify') pills.push('<span class="status-pill modify">✏️ Change Sent</span>');
       if (hasUnbookedTour) pills.push('<span class="status-pill tour">🎟️ Slot To Book</span>');
 
       item.innerHTML = `
@@ -324,6 +333,8 @@ function renderTourPackageView(payload, activeRoute) {
       const hasUnbookedTour = (d.ticketCosts || []).some(t => t.booked === false);
       const navBadge = d.hotelStatus === 'unbooked'
         ? ' <span style="color:#dc2626; font-weight:700;">⚠️</span>'
+        : d.hotelStatus === 'pending'
+        ? ' <span style="color:#d97706; font-weight:700;">⏳</span>'
         : d.hotelStatus === 'modify'
         ? ' <span style="color:#d97706; font-weight:700;">✏️</span>'
         : hasUnbookedTour
@@ -341,15 +352,15 @@ function renderTourPackageView(payload, activeRoute) {
     navContainer.appendChild(extraLi2);
   }
 
-  // 1b. Unbooked Action Summary Card (if any unbooked hotels, modifications, or tour slots exist)
-  const { unbookedHotels, modifyHotels, unbookedTours } = getUnbookedSummary(itineraryData);
-  if (unbookedHotels.length || modifyHotels.length || unbookedTours.length) {
+  // 1b. Unbooked / Pending Action Summary Card
+  const { unbookedHotels, pendingHotels, modifyHotels, unbookedTours } = getUnbookedSummary(itineraryData);
+  if (unbookedHotels.length || pendingHotels.length || modifyHotels.length || unbookedTours.length) {
     const actionCard = document.createElement('div');
     actionCard.className = 'day-card';
-    actionCard.style.cssText = 'border-left: 5px solid #dc2626; background: #fffafa;';
+    actionCard.style.cssText = 'border-left: 5px solid #d97706; background: #fffdf7;';
     actionCard.innerHTML = `
-      <h2 style="margin: 0 0 10px 0; color: #b91c1c; font-size: 1.15rem;">
-        <i class="fa-solid fa-triangle-exclamation"></i> Action Required: Items Not Yet Booked (${activeRoute.name.split(':')[0]})
+      <h2 style="margin: 0 0 10px 0; color: #b45309; font-size: 1.15rem;">
+        <i class="fa-solid fa-bell"></i> Action Tracker: Pending Confirmations & Unbooked Slots (${activeRoute.name.split(':')[0]})
       </h2>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px;">
         ${unbookedHotels.length ? `
@@ -360,17 +371,18 @@ function renderTourPackageView(payload, activeRoute) {
             </ul>
           </div>
         ` : ''}
-        ${modifyHotels.length ? `
+        ${(pendingHotels.length || modifyHotels.length) ? `
           <div style="background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 12px;">
-            <div style="font-weight: 700; color: #b45309; margin-bottom: 6px;"><i class="fa-solid fa-pen-to-square"></i> Hotel Modification Needed</div>
+            <div style="font-weight: 700; color: #b45309; margin-bottom: 6px;"><i class="fa-solid fa-hourglass-half"></i> Pending Host Approval / Changes</div>
             <ul style="margin: 0; padding-left: 18px; font-size: 0.86rem; color: #78350f;">
+              ${pendingHotels.map(d => `<li style="margin-bottom: 4px;"><a href="#day-${d.day}" style="color:#b45309; font-weight:700;">Day ${d.day} (${d.date}) — ${d.location}</a>: ${d.bookingRef}</li>`).join('')}
               ${modifyHotels.map(d => `<li style="margin-bottom: 4px;"><a href="#day-${d.day}" style="color:#b45309; font-weight:700;">Day ${d.day} (${d.date}) — ${d.location}</a>: ${d.bookingRef}</li>`).join('')}
             </ul>
           </div>
         ` : ''}
         ${unbookedTours.length ? `
           <div style="background: #fff7ed; border: 1px solid #fdba74; border-radius: 8px; padding: 12px;">
-            <div style="font-weight: 700; color: #c2410c; margin-bottom: 6px;"><i class="fa-solid fa-ticket"></i> Tour / Ticket Slots Not Yet Booked</div>
+            <div style="font-weight: 700; color: #c2410c; margin-bottom: 6px;"><i class="fa-solid fa-ticket"></i> Tour / Ticket Slots Still To Book</div>
             <ul style="margin: 0; padding-left: 18px; font-size: 0.86rem; color: #9a3412;">
               ${unbookedTours.map(t => `<li style="margin-bottom: 4px;"><a href="#day-${t.day}" style="color:#c2410c; font-weight:700;">Day ${t.day} (${t.date})</a>: ${t.item} (${t.cost})</li>`).join('')}
             </ul>
@@ -379,7 +391,7 @@ function renderTourPackageView(payload, activeRoute) {
       </div>
       ${currentRouteKey === 'routeC' ? `
         <div style="margin-top: 10px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 12px; font-size: 0.84rem; color: #334155;">
-          <strong>Also remember to cancel:</strong> <strong>Kemi</strong> (Cozy Apartment by the Sea, Dec 19–21) + Sampo Icebreaker (if booked), while keeping <strong>Kiruna (Dec 15)</strong>, <strong>Abisko (Dec 16–19)</strong>, and <strong>Iso-Syöte (Dec 23–25)</strong> unchanged.
+          <strong>Confirmed & Paid Updates:</strong> ✅ Kiruna Huskies (Dec 16, 09:00–13:30) • ✅ Visit Abisko Snowmobile (Dec 18, 13:30) • ✅ Gold Digger's Timber Inari/Ivalo (Dec 20–22) • ✅ Lampivaara Amethyst Mine (Dec 22, €156). <strong>Remember to cancel:</strong> Kemi (Cozy Apartment by the Sea, Dec 19–21) + Sampo Icebreaker (if booked).
         </div>
       ` : ''}
     `;
@@ -428,11 +440,11 @@ function renderTourPackageView(payload, activeRoute) {
     if (d.customBookingCard) {
       const cb = d.customBookingCard;
       const isUnbooked = cb.status === 'unbooked';
-      const isModify = cb.status === 'modify';
-      const boxBg = isUnbooked ? '#fef2f2' : isModify ? '#fffbeb' : '#ffffff';
-      const boxBorder = isUnbooked ? '#fca5a5' : isModify ? '#fcd34d' : '#cbd5e1';
-      const titleColor = isUnbooked ? '#b91c1c' : isModify ? '#b45309' : '#15803d';
-      const badgeCls = isUnbooked ? 'unbooked' : isModify ? 'modify' : 'confirmed';
+      const isPendingOrModify = cb.status === 'modify' || cb.status === 'pending';
+      const boxBg = isUnbooked ? '#fef2f2' : isPendingOrModify ? '#fffbeb' : '#ffffff';
+      const boxBorder = isUnbooked ? '#fca5a5' : isPendingOrModify ? '#fcd34d' : '#cbd5e1';
+      const titleColor = isUnbooked ? '#b91c1c' : isPendingOrModify ? '#b45309' : '#15803d';
+      const badgeCls = isUnbooked ? 'unbooked' : isPendingOrModify ? 'modify' : 'confirmed';
       accDetails = `
         <div style="background: ${boxBg}; border: 1px solid ${boxBorder}; border-radius: 6px; padding: 10px; margin-top: 6px;">
           <div style="font-weight: 700; color: ${titleColor}; font-size: 0.85rem; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
@@ -754,14 +766,21 @@ function renderTourPackageView(payload, activeRoute) {
     // Tickets & Costs
     const ticketsHtml = (d.ticketCosts || []).map(t => {
       const isUnbooked = t.booked === false;
+      const isPaid = t.booked === true;
       const rowStyle = isUnbooked
         ? 'display: flex; justify-content: space-between; align-items: center; background: #fef2f2; padding: 8px 12px; border-radius: 6px; margin-bottom: 6px; font-size: 0.85rem; border: 1px solid #fca5a5; gap: 8px; flex-wrap: wrap;'
+        : isPaid
+        ? 'display: flex; justify-content: space-between; align-items: center; background: #f0fdf4; padding: 8px 12px; border-radius: 6px; margin-bottom: 6px; font-size: 0.85rem; border: 1px solid #86efac; gap: 8px; flex-wrap: wrap;'
         : 'display: flex; justify-content: space-between; align-items: center; background: white; padding: 8px 12px; border-radius: 6px; margin-bottom: 6px; font-size: 0.85rem; border: 1px solid #e2e8f0; gap: 8px; flex-wrap: wrap;';
-      const statusBadge = isUnbooked ? '<span class="badge-tag unbooked" style="font-size: 0.72rem; padding: 2px 7px;">⚠️ Not Booked</span>' : '';
+      const statusBadge = isUnbooked
+        ? '<span class="badge-tag unbooked" style="font-size: 0.72rem; padding: 2px 7px;">⚠️ Not Booked</span>'
+        : isPaid
+        ? '<span class="badge-tag confirmed" style="font-size: 0.72rem; padding: 2px 7px;">✅ Confirmed & Paid</span>'
+        : '';
       return `
         <div style="${rowStyle}">
           <span><strong>${t.item}</strong> (${t.cost}) ${statusBadge}</span>
-          <a href="${t.url}" target="_blank" class="action-btn ${isUnbooked ? 'orange' : 'green'}" style="font-size: 11px; padding: 3px 8px;"><i class="fa-solid fa-ticket"></i> ${isUnbooked ? 'Book Slot' : 'Buy Ticket'}</a>
+          <a href="${t.url}" target="_blank" class="action-btn ${isUnbooked ? 'orange' : 'green'}" style="font-size: 11px; padding: 3px 8px;"><i class="fa-solid fa-ticket"></i> ${isUnbooked ? 'Book Slot' : isPaid ? 'Provider Site' : 'Buy Ticket'}</a>
         </div>
       `;
     }).join('');
@@ -820,7 +839,7 @@ function renderTourPackageView(payload, activeRoute) {
     card.className = 'day-card';
     if (d.hotelStatus === 'unbooked') {
       card.style.borderLeft = '5px solid #dc2626';
-    } else if (d.hotelStatus === 'modify') {
+    } else if (d.hotelStatus === 'modify' || d.hotelStatus === 'pending') {
       card.style.borderLeft = '5px solid #d97706';
     }
     card.innerHTML = `
