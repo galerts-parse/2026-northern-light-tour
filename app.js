@@ -384,7 +384,7 @@ function renderTourPackageView(payload, activeRoute) {
           <div style="background: #fff7ed; border: 1px solid #fdba74; border-radius: 8px; padding: 12px;">
             <div style="font-weight: 700; color: #c2410c; margin-bottom: 6px;"><i class="fa-solid fa-ticket"></i> Tour / Ticket Slots Still To Book</div>
             <ul style="margin: 0; padding-left: 18px; font-size: 0.86rem; color: #9a3412;">
-              ${unbookedTours.map(t => `<li style="margin-bottom: 4px;"><a href="#day-${t.day}" style="color:#c2410c; font-weight:700;">Day ${t.day} (${t.date})</a>: ${t.item} (${t.cost})</li>`).join('')}
+              ${unbookedTours.map(t => `<li style="margin-bottom: 4px;"><a href="#day-${t.day}" style="color:#c2410c; font-weight:700;">Day ${t.day} (${t.date})</a>: ${t.item} (${t.cost}) ${t.url ? `<a href="${t.url}" target="_blank" style="color:#2563eb; font-weight:700; text-decoration:underline; margin-left:4px;">Open Link ↗</a>` : ''}</li>`).join('')}
             </ul>
           </div>
         ` : ''}
@@ -714,6 +714,16 @@ function renderTourPackageView(payload, activeRoute) {
       ${hl.gmaps ? `<a href="${hl.gmaps}" target="_blank" class="action-btn orange" style="font-size: 11px; padding: 3px 8px;"><i class="fa-solid fa-location-arrow"></i> Hotel GPS</a>` : ''}
     `).join(' ');
 
+    const decisionBookmarkHtml = d.decisionBookmark ? `
+      <div class="info-block" style="background: #eff6ff; border: 1px solid #93c5fd; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+        <div style="font-size: 0.85rem; color: #1e3a8a;">
+          <div style="font-weight: 700; margin-bottom: 3px;"><i class="fa-solid fa-bookmark" style="color: #2563eb;"></i> ${d.decisionBookmark.title}</div>
+          <div style="color: #334155;">${d.decisionBookmark.note}</div>
+        </div>
+        <a href="${d.decisionBookmark.url}" target="_blank" class="action-btn blue" style="font-size: 11px; padding: 6px 12px; flex-shrink: 0; white-space: nowrap;"><i class="fa-solid fa-arrow-up-right-from-square"></i> Revisit STF Sky Station</a>
+      </div>
+    ` : '';
+
     return `
       <div class="info-block" style="background: #f8fafc; border: 1px solid #cbd5e1; box-shadow: 0 1px 3px rgba(0,0,0,0.05); margin-bottom: 15px;">
         <div class="info-block-title" style="color: #1e293b; font-size: 0.92rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; display: flex; justify-content: space-between; align-items: center;">
@@ -723,6 +733,7 @@ function renderTourPackageView(payload, activeRoute) {
         ${accDetails}
         ${transportDetails}
       </div>
+      ${decisionBookmarkHtml}
     `;
   };
 

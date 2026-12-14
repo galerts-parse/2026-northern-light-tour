@@ -862,9 +862,14 @@ def build_route_c(days_b):
     ]
     d5["ticketCosts"] = [
         {"item": "Arctic Dogsled Adventure (Musher for a day, 09:00–13:30)", "cost": "SEK 5,400 (PAID)", "url": "https://www.arcticdogsled.com/", "booked": True},
-        {"item": "Aurora Sky Station Chairlift", "cost": "~895 SEK", "url": "https://www.stfturist.se/en/explore/aurora-sky-station/", "booked": False}
+        {"item": "🔖 Bookmark to Revisit: STF Aurora Sky Station Night Visit (worth it vs self-drive?)", "cost": "~895 SEK", "url": "https://book.swedishtouristassociation.com/en/to-do/a2846678/abisko-stf-aurora-sky-station-night-visit/showdetails?_gl=1*1t3ad4v*_up*MQ..*_ga*MTQ4OTk4NTUwNS4xNzk3MjIzNDQ2*_ga_DPPWT4KB33*czE3OTcyMjM0NDUkbzEkZzAkdDE3OTcyMjM0NTEkajU0JGwwJGgyMTQ3MzMzMzc.#googtrans(en)", "booked": False}
     ]
-    d5["tags"] = ["Plan C", "✅ Husky Paid", "Abisko Blue Hole", "Chairlift", "Confirmed Hotel"]
+    d5["decisionBookmark"] = {
+        "title": "Abisko STF Aurora Sky Station Night Visit — Revisit If Worth It",
+        "note": "Saved to revisit closer to Dec 16: check live cloud cover at Mount Nuolja summit & compare vs free E10 Lake Torneträsk self-drive aurora spots (especially after 09:00–13:30 Kiruna Huskies).",
+        "url": "https://book.swedishtouristassociation.com/en/to-do/a2846678/abisko-stf-aurora-sky-station-night-visit/showdetails?_gl=1*1t3ad4v*_up*MQ..*_ga*MTQ4OTk4NTUwNS4xNzk3MjIzNDQ2*_ga_DPPWT4KB33*czE3OTcyMjM0NDUkbzEkZzAkdDE3OTcyMjM0NTEkajU0JGwwJGgyMTQ3MzMzMzc.#googtrans(en)"
+    }
+    d5["tags"] = ["Plan C", "✅ Husky Paid", "Abisko Blue Hole", "🔖 Sky Station Bookmark", "Confirmed Hotel"]
 
     # Day 6 (Dec 17 - Abisko Night 2): Recovery & E10 drive-up aurora (snowmobile is on Dec 18!)
     d6 = by_day[6]
