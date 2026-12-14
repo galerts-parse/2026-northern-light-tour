@@ -408,7 +408,39 @@ body {
 
 .badge-tag.confirmed { background: var(--status-green-bg); color: var(--status-green); border: 1px solid #bbf7d0; }
 .badge-tag.shortlisted { background: var(--status-amber-bg); color: var(--status-amber); border: 1px solid #fde68a; }
+.badge-tag.modify { background: #fffbeb; color: #b45309; border: 1px solid #fcd34d; }
+.badge-tag.unbooked { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
 .badge-tag.pending { background: var(--status-pending-bg); color: var(--status-pending); border: 1px solid #cbd5e1; }
+
+.day-item.unbooked {
+  background: #fef2f2;
+  border-color: #fca5a5;
+  border-left: 4px solid #dc2626;
+}
+
+.day-item.modify {
+  background: #fffbeb;
+  border-color: #fcd34d;
+  border-left: 4px solid #d97706;
+}
+
+.day-item.tour-unbooked {
+  border-left: 4px solid #ea580c;
+}
+
+.status-pill {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 999px;
+  margin-top: 5px;
+}
+
+.status-pill.unbooked { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+.status-pill.modify { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
+.status-pill.tour { background: #ffedd5; color: #c2410c; border: 1px solid #fdba74; }
+.status-pill.confirmed { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
 
 .info-block {
   background: #f8fafc;

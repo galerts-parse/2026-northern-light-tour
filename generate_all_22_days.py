@@ -1,3 +1,4 @@
+import copy
 import json
 import urllib.parse
 import subprocess
@@ -25,6 +26,14 @@ food_db = {
     "Abisko": {
         "good": {"name": "Abisko Mountain Lodge Restaurant", "desc": "Gourmet regional venison & Arctic fish menu", "cost": "~450 SEK", "gmaps": gmaps("Abisko Mountain Lodge")},
         "cheap": {"name": "STF Abisko Restaurant Krogen", "desc": "Hearty daily lunch buffet & fika", "cost": "~145 SEK (€12)", "gmaps": gmaps("STF Abisko Mountain Station Restaurant")}
+    },
+    "Levi": {
+        "good": {"name": "Restaurant Kekäle / King Crab House Levi", "desc": "Open-fire Lapland steaks, Arctic char & king crab", "cost": "~€50-€65", "gmaps": gmaps("Restaurant Kekale Levi")},
+        "cheap": {"name": "Burger / Bistro Tuikku / Pihvipirtti", "desc": "Cozy fell-side burgers & hearty Lapland soups", "cost": "€14-€20", "gmaps": gmaps("Levi Ski Resort Centre")}
+    },
+    "Inari": {
+        "good": {"name": "Restaurant Aanaar (Tradition Hotel Kultahovi)", "desc": "Celebrated Sámi & Arctic river fine dining overlooking Juutua rapids", "cost": "~€55-€70", "gmaps": gmaps("Restaurant Aanaar Inari")},
+        "cheap": {"name": "PaPaNa / Cafe Sarrit (Siida)", "desc": "Warm salmon soup, reindeer burgers & local fika", "cost": "€13-€18", "gmaps": gmaps("PaPaNa Inari")}
     },
     "Kemi": {
         "good": {"name": "Restaurant Lumihiutale", "desc": "Bothnian Bay seafood & sea view dining", "cost": "~€45", "gmaps": gmaps("Restaurant Lumihiutale Kemi")},
@@ -680,22 +689,22 @@ base_22_days = [
     "hotel": "Four Points Flex by Sheraton Copenhagen City", "hotelStatus": "confirmed", "bookingRef": "Marriott Bonvoy (Confirmed)",
     "hotelLinks": [{"name": "Four Points Flex Copenhagen", "url": "https://www.marriott.com/en-us/hotels/cphfp-four-points-flex-copenhagen-city/overview/", "gmaps": gmaps("Four Points Flex by Sheraton Copenhagen City")}],
     "food": food_db["Copenhagen"],
-    "activities_a": "Morning SJ High-Speed Train from Stockholm Central to Copenhagen Central (5h 10m via Öresund Bridge); check in; New Year's Eve gala dinner & midnight fireworks at Tivoli Gardens.",
-    "activities_b": "📌 BOOK LATER REMINDER: SJ Train tickets for Dec 31 release ~90 days in advance (late Sept / early Oct 2026)! SJ High-Speed Train across Öresund Bridge; Rundetaarn spiral ramp view; Nyhavn canal walk; Tivoli Gardens NYE gala dinner & midnight fireworks.",
+    "activities_a": "Morning SJ Train from Stockholm Central to Köpenhamn H (08:22–13:58, 5h 36m; 1 change at Malmö Central 12:53–13:20); check in; New Year's Eve gala dinner & midnight fireworks at Tivoli Gardens.",
+    "activities_b": "✅ CONFIRMED: SJ High-Speed Train X 2000 + Öresundståg (08:22–13:58, 1 change at Malmö Central 12:53–13:20) across Öresund Bridge; Rundetaarn spiral ramp view; Nyhavn canal walk; Tivoli Gardens NYE gala dinner & midnight fireworks.",
     "sched_a": [
-      {"time": "08:20 - 13:30", "activity": "SJ High-Speed Train to Copenhagen.", "gmaps": gmaps("Copenhagen Central Station")},
+      {"time": "08:22 - 13:58", "activity": "✅ CONFIRMED: SJ Train (X 2000 + Öresundståg) to Köpenhamn H (1 change at Malmö Central 12:53–13:20).", "gmaps": gmaps("Copenhagen Central Station")},
       {"time": "19:00 - 01:00", "activity": "Tivoli Gardens NYE Gala & Fireworks.", "gmaps": gmaps("Tivoli Gardens Copenhagen")}
     ],
     "sched_b": [
-      {"time": "08:20 - 13:30", "activity": "SJ High-Speed Train from Stockholm Central to Copenhagen Central (5h 10m via Öresund Bridge).", "gmaps": gmaps("Copenhagen Central Station")},
-      {"time": "14:00 - 14:45", "activity": "Check into Four Points Flex Copenhagen.", "gmaps": gmaps("Four Points Flex by Sheraton Copenhagen City")},
+      {"time": "08:22 - 13:58", "activity": "✅ CONFIRMED: SJ X 2000 (Stockholm Central → Malmö Central 08:22–12:53) + Öresundståg (Malmö Central → Köpenhamn H 13:20–13:58 via Öresund Bridge).", "gmaps": gmaps("Copenhagen Central Station")},
+      {"time": "14:15 - 14:45", "activity": "Check into Four Points Flex Copenhagen.", "gmaps": gmaps("Four Points Flex by Sheraton Copenhagen City")},
       {"time": "15:00 - 17:00", "activity": "Rundetaarn (Round Tower spiral ramp panoramic view) & Nyhavn waterfront canal walk.", "gmaps": gmaps("Nyhavn Copenhagen", 55.6797, 12.5914)},
       {"time": "19:00 - 23:30", "activity": "New Year's Eve Gala Dinner & winter light illuminations at Tivoli Gardens.", "gmaps": gmaps("Tivoli Gardens Copenhagen")},
       {"time": "00:00 - 01:00", "activity": "Spectacular Midnight Fireworks over Tivoli Gardens.", "gmaps": gmaps("Tivoli Gardens Copenhagen")}
     ],
-    "legs": [{"from": "Stockholm", "to": "Copenhagen", "dist": "650 km", "time": "5h 10m", "route": "SJ High Speed Train", "gmaps": gmaps("Stockholm to Copenhagen Train")}],
+    "legs": [{"from": "Stockholm", "to": "Copenhagen", "dist": "650 km", "time": "5h 36m", "route": "SJ X 2000 + Öresundståg (Malmö C transfer)", "gmaps": gmaps("Stockholm to Copenhagen Train")}],
     "tickets": [
-      {"item": "📌 BOOK LATER: SJ Train Ticket (Dec 31)", "cost": "~€65 (Releases Sept/Oct 2026)", "url": "https://www.sj.se/en"},
+      {"item": "✅ CONFIRMED: SJ Train (Stockholm C → Köpenhamn H)", "cost": "1,292 SEK (2 Pax, 08:22–13:58)", "url": "https://www.sj.se/en"},
       {"item": "Tivoli NYE Admission & Gala", "cost": "~1,170 DKK (Open 11:00-00:30)", "url": "https://www.tivoli.dk/en"},
       {"item": "Rundetaarn Round Tower", "cost": "40 DKK (Open 10:00-18:00)", "url": "https://www.rundetaarn.dk/en/"}
     ]
@@ -816,9 +825,311 @@ for item in base_22_days:
     }
     days_route_b.append(db)
 
+
+def build_route_c(days_b):
+    """Build Plan C: Maximize Abisko (Dec 16-19) & Inari (Dec 20-22) via Levi (Dec 19), drop hard loops, and flag unbooked items."""
+    days_c = copy.deepcopy(days_b)
+    by_day = {d["day"]: d for d in days_c}
+
+    # Day 4 (Dec 15 - Kiruna): Drop Luossavaara hike to save energy for night aurora
+    d4 = by_day[4]
+    d4["title"] = "ICEHOTEL 37 & Sámi Reindeer (Zero Heavy Hikes)"
+    d4["activities"] = "Drive Harads to Jukkasjärvi (280 km); tour ICEHOTEL 37 & Nutti Sámi Siida (skip Luossavaara 2.4 km hike); Aptasvaara drive-up aurora watch."
+    d4["trails"] = []
+    d4["hourlySchedule"] = [
+        {"time": "08:30 - 12:00", "activity": "Drive Storklinten to Jukkasjärvi (280 km, ~3h 30m–4h).", "gmaps": gmaps("Storklinten to Jukkasjarvi")},
+        {"time": "12:15 - 14:30", "activity": "Tour ICEHOTEL 37 hand-carved art suites & Icebar.", "gmaps": gmaps("ICEHOTEL Sweden")},
+        {"time": "14:45 - 16:30", "activity": "Nutti Sámi Siida reindeer feeding & campfire fika (flat walk).", "gmaps": gmaps("Nutti Sami Siida")},
+        {"time": "19:00 - 21:00", "activity": "Dinner at Spis Kiruna or Empes Gatukök.", "gmaps": gmaps("Spis Kiruna")},
+        {"time": "21:30 - 00:30", "activity": "Drive-up aurora hunt at Aptasvaara Mountain Lookout (15 mins from Kiruna).", "gmaps": gmaps("Aptasvaara Mountain", 67.8100, 20.3500)}
+    ]
+    d4["tags"] = ["Plan C", "Aurora Oval", "Zero Heavy Loops", "Confirmed Hotel"]
+
+    # Day 5 (Dec 16 - Abisko Night 1): Keep chairlift, shorten canyon to 15-min boardwalk peek
+    d5 = by_day[5]
+    d5["title"] = "Abisko Canyon Peek & Aurora Sky Station Night 1"
+    d5["activities"] = "Scenic E10 drive along Lake Torneträsk (100 km); short 15-min Abisko Canyon boardwalk peek (no full loop); night chairlift to Mount Nuolja Aurora Sky Station."
+    d5["trails"] = []
+    d5["hourlySchedule"] = [
+        {"time": "10:00 - 11:30", "activity": "Drive Kiruna to Abisko / Björkliden along Lake Torneträsk (100 km, ~1h 15m–1h 30m).", "gmaps": gmaps("Kiruna to Bjorkliden")},
+        {"time": "12:00 - 12:45", "activity": "Optional 15-min Abisko Canyon boardwalk viewpoint peek (flat bridge, skip full loop).", "gmaps": gmaps("Abisko National Park Canyon", 68.3600, 18.7800)},
+        {"time": "15:00 - 18:30", "activity": "Check into Aurora View Apt Björkliden & rest before late aurora night.", "gmaps": gmaps("Bjorkliden Sweden")},
+        {"time": "20:00 - 23:30", "activity": "Mountaintop Aurora Sky Station night chairlift (zero hiking).", "gmaps": gmaps("Aurora Sky Station Abisko")}
+    ]
+    d5["tags"] = ["Plan C", "Abisko Blue Hole", "Chairlift", "Confirmed Hotel"]
+
+    # Day 6 (Dec 17 - Abisko Night 2): Snowmobile + E10 drive-up aurora
+    d6 = by_day[6]
+    d6["title"] = "Alpine Snowmobile Safari & Torneträsk Aurora Night 2"
+    d6["activities"] = "Guided alpine snowmobile safari (seated); warm lunch & STF Abisko fireside fika; self-drive aurora hunt along E10 Lake Torneträsk laybys (skip steep Silverfallet trail if icy)."
+    d6["trails"] = []
+    d6["hourlySchedule"] = [
+        {"time": "09:30 - 13:00", "activity": "Guided 3-hour alpine snowmobile safari toward Lapporten / Riksgränsen.", "gmaps": gmaps("Abisko Snowmobile Base")},
+        {"time": "13:30 - 15:30", "activity": "Warm lunch at Hotel Fjället / STF Abisko fireside fika.", "gmaps": gmaps("STF Abisko Turiststation", 68.3600, 18.7800)},
+        {"time": "19:00 - 20:30", "activity": "Dinner at Abisko Mountain Lodge or Björkliden.", "gmaps": gmaps("Abisko Mountain Lodge", 68.3500, 18.7900)},
+        {"time": "21:00 - 01:00", "activity": "Self-drive aurora chase to E10 Lake Torneträsk beach laybys (drive east if Björkliden is cloudy).", "gmaps": gmaps("Lake Tornetrask Beach Parking E10", 68.3500, 18.8000)}
+    ]
+    d6["tags"] = ["Plan C", "Abisko Blue Hole", "Snowmobile", "Confirmed Hotel"]
+
+    # Day 7 (Dec 18 - Abisko Night 3): Recovery day, drop Trollsjön 4 km snowshoe trek
+    d7 = by_day[7]
+    d7["title"] = "Abisko Rest Day & Peak Aurora Night 3 (No Hard Hikes)"
+    d7["activities"] = "Sleep-in recovery day after late aurora nights (drop Trollsjön 4 km snowshoe trek); optional daytime Husky Safari; Abisko Mountain Lodge dinner; Peak Aurora Night 3."
+    d7["trails"] = []
+    d7["hourlySchedule"] = [
+        {"time": "09:30 - 12:30", "activity": "Sleep in / rest OR optional 3h Husky Safari (note: dog sledding also planned in Levi/Inari).", "gmaps": gmaps("Visit Abisko Husky Base")},
+        {"time": "13:30 - 16:00", "activity": "Scenic E10 viewpoints / coffee by Lake Torneträsk (zero long hikes).", "gmaps": gmaps("Bjorkliden Overlook", 68.4064, 18.6811)},
+        {"time": "18:30 - 20:30", "activity": "Dinner at Abisko Mountain Lodge.", "gmaps": gmaps("Abisko Mountain Lodge")},
+        {"time": "21:00 - 01:00", "activity": "Peak Abisko Aurora Night 3 along E10 Lake Torneträsk / Kaisepakte clearings.", "gmaps": gmaps("Bjorkliden Overlook", 68.4064, 18.6811)}
+    ]
+    d7["ticketCosts"] = [
+        {"item": "Optional: Abisko Husky Safari (or do in Levi/Inari instead)", "cost": "~2,500 SEK", "url": "https://visitabisko.com/", "booked": False}
+    ]
+    d7["tags"] = ["Plan C", "Abisko Blue Hole", "Recovery Day", "Confirmed Hotel"]
+
+    # Day 8 (Dec 19 - Levi, Finland - UNBOOKED!)
+    d8 = by_day[8]
+    d8["title"] = "Abisko → Levi Break & Auroral Oval Night (TO BOOK)"
+    d8["location"] = "Levi (Sirkka), Finland"
+    d8["coords"] = [67.8047, 24.8083]
+    d8["gmaps"] = gmaps("Levi Sirkka Finland", 67.8047, 24.8083)
+    d8["distance"] = "~380 km (5h – 5h 30m)"
+    d8["hotel"] = "Levi Hotel / Glass Igloo (NOT YET BOOKED — 1 Night Dec 19–20)"
+    d8["hotelStatus"] = "unbooked"
+    d8["bookingRef"] = "⚠️ NOT BOOKED — Book 1 night in Levi (Dec 19–20) & cancel Kemi + Sampo"
+    d8["hotelLinks"] = [
+        {"name": "Search Levi Hotels (Booking.com)", "url": "https://www.booking.com/city/fi/sirkka.html", "gmaps": gmaps("Levi Sirkka Finland")}
+    ]
+    d8["customBookingCard"] = {
+        "name": "Levi Hotel / Cabin / Glass Igloo (1 Night: Dec 19–20)",
+        "status": "unbooked",
+        "badge": "⚠️ NOT YET BOOKED",
+        "agency": "To Book (Booking.com / Hotels.com)",
+        "dates": "Check-in Sat, Dec 19 → Check-out Sun, Dec 20 (1 Night)",
+        "address": "Sirkka / Levi Fell Area, Finnish Lapland",
+        "action": "Book 1 night in Levi for Dec 19–20, and cancel Kemi (Cozy Apartment by the Sea) + Sampo Icebreaker."
+    }
+    d8["foodGuide"] = food_db["Levi"]
+    d8["activities"] = "Leave Abisko 08:30–09:00 via Kiruna & Muonio to Levi (~380 km, 5h–5h 30m); afternoon spa or Gondola viewpoint (no hiking); Levi auroral oval night watch (~67.8° N)."
+    d8["scheduleNotes"] = "Plan C Swap: Replaces Kemi with Levi stopover on the way to Inari"
+    d8["trails"] = []
+    d8["hourlySchedule"] = [
+        {"time": "08:30 - 14:15", "activity": "Drive Björkliden/Abisko → Kiruna → Muonio → Levi (~380 km, ~5h–5h 30m winter drive).", "gmaps": gmaps("Bjorkliden to Levi Finland")},
+        {"time": "14:30 - 16:00", "activity": "Check into Levi accommodation & warm rest.", "gmaps": gmaps("Levi Ski Resort Centre")},
+        {"time": "16:00 - 18:00", "activity": "Levi Water World Spa or Levi Express Gondola fell viewpoint (zero walking).", "gmaps": gmaps("Levi Gondola 2000")},
+        {"time": "18:30 - 20:30", "activity": "Dinner at Restaurant Kekäle or Levi village bistro.", "gmaps": gmaps("Restaurant Kekale Levi")},
+        {"time": "21:00 - 00:30", "activity": "Self-drive aurora watch at Immeljärvi frozen lake or Levi fell parking.", "gmaps": gmaps("Immeljarvi Lake Levi", 67.8080, 24.7650)}
+    ]
+    d8["drivingLegs"] = [
+        {"from": "Abisko / Björkliden", "to": "Levi (Sirkka)", "dist": "~380 km", "time": "5h – 5h 30m", "route": "E10 / Route 99 / Route 79", "gmaps": gmaps("Bjorkliden to Levi Finland")}
+    ]
+    d8["ticketCosts"] = [
+        {"item": "Levi Hotel / Igloo Stay (Dec 19–20)", "cost": "To Book", "url": "https://www.booking.com/city/fi/sirkka.html", "booked": False}
+    ]
+    d8["auroraSpots"] = [
+        {"name": "Lake Immeljärvi Shoreline", "desc": "Wide open dark northern horizon 5 mins from Levi center.", "coords": [67.8080, 24.7650], "gmaps": gmaps("Immeljarvi Lake Levi", 67.8080, 24.7650)}
+    ]
+    d8["supermarket"] = {"name": "K-Supermarket Levi Market", "address": "Levintie 1630, Sirkka (Levi Centre)", "hours": "Sat Dec 19: 08:00 – 21:00", "gmaps": gmaps("K-Supermarket Levi Market")}
+    d8["tags"] = ["Plan C", "⚠️ Hotel Not Booked", "Auroral Oval", "Cancel Kemi"]
+
+    # Day 9 (Dec 20 - Inari Night 1 - UNBOOKED!)
+    d9 = by_day[9]
+    d9["title"] = "Levi → Inari & Dog Sledding + Aurora Night 1 (TO BOOK)"
+    d9["location"] = "Inari, Finland"
+    d9["coords"] = [68.9060, 27.0275]
+    d9["gmaps"] = gmaps("Inari Finland", 68.9060, 27.0275)
+    d9["distance"] = "~178 km (2h 30m – 2h 45m)"
+    d9["hotel"] = "Inari Wilderness Hotel / Aurora Cabin (NOT YET BOOKED — 2 Nights Dec 20–22)"
+    d9["hotelStatus"] = "unbooked"
+    d9["bookingRef"] = "⚠️ NOT BOOKED — Book 2 nights in Inari (Dec 20–22) + Dog Sledding slot"
+    d9["hotelLinks"] = [
+        {"name": "Search Inari Hotels (Booking.com)", "url": "https://www.booking.com/city/fi/inari.html", "gmaps": gmaps("Inari Finland")}
+    ]
+    d9["customBookingCard"] = {
+        "name": "Inari Hotel / Wilderness Cabin (2 Nights: Dec 20–22)",
+        "status": "unbooked",
+        "badge": "⚠️ NOT YET BOOKED",
+        "agency": "To Book (Booking.com / VisitInari)",
+        "dates": "Check-in Sun, Dec 20 → Check-out Tue, Dec 22 (2 Nights)",
+        "address": "Inari Village / Lake Inari Shoreline, Finnish Lapland",
+        "action": "Book 2 nights in Inari (Dec 20–22) AND reserve Dog Sledding safari slot (Dec 20 PM Inari or Dec 20 AM Levi)."
+    }
+    d9["foodGuide"] = food_db["Inari"]
+    d9["activities"] = "Short drive Levi → Inari via Route 955 (~178 km, 2h 30m–2h 45m); afternoon Dog Sledding Safari (or morning slot in Levi before driving); Lake Inari Aurora Night 1."
+    d9["scheduleNotes"] = "Plan C: North Lapland base in Inari for huskies, ice fishing & dark-sky aurora"
+    d9["trails"] = []
+    d9["hourlySchedule"] = [
+        {"time": "09:00 - 11:45", "activity": "Drive Levi → Inari via Route 955 (~178 km, 2h 30m–2h 45m). *(Alt: 09:30–12:00 morning husky in Levi, drive 12:30–15:15.)*", "gmaps": gmaps("Levi to Inari Finland")},
+        {"time": "13:00 - 15:30", "activity": "Dog Sledding Safari in Inari (or visit Siida Sámi Museum indoors if booking huskies on Dec 21).", "gmaps": gmaps("Visit Inari")},
+        {"time": "18:30 - 20:30", "activity": "Dinner at Restaurant Aanaar (Kultahovi) or PaPaNa.", "gmaps": gmaps("Restaurant Aanaar Inari")},
+        {"time": "21:00 - 01:00", "activity": "Self-drive aurora hunt along Lake Inari shoreline / Ukonselkä pull-outs.", "gmaps": gmaps("Lake Inari Shoreline", 68.9080, 27.0500)}
+    ]
+    d9["drivingLegs"] = [
+        {"from": "Levi (Sirkka)", "to": "Inari Village", "dist": "~178 km", "time": "2h 30m – 2h 45m", "route": "Route 955 (via Pokka)", "gmaps": gmaps("Levi to Inari Finland")}
+    ]
+    d9["ticketCosts"] = [
+        {"item": "Inari Accommodation (Dec 20–22, 2 Nights)", "cost": "To Book", "url": "https://www.booking.com/city/fi/inari.html", "booked": False},
+        {"item": "Dog Sledding Safari (Inari or Dec 20 AM Levi)", "cost": "~€160–€210/pax", "url": "https://visitinari.fi/", "booked": False}
+    ]
+    d9["auroraSpots"] = [
+        {"name": "Lake Inari / Ukonselkä Shoreline Laybys", "desc": "Huge unobstructed northern horizon over frozen Lake Inari.", "coords": [68.9080, 27.0500], "gmaps": gmaps("Lake Inari Shoreline", 68.9080, 27.0500)}
+    ]
+    d9["supermarket"] = {"name": "K-Market Inari", "address": "Inarintie 40, 99870 Inari", "hours": "Sun Dec 20: 10:00 – 20:00", "gmaps": gmaps("K-Market Inari")}
+    d9["tags"] = ["Plan C", "⚠️ Hotel Not Booked", "⚠️ Tour Not Booked", "Dog Sledding", "Lake Inari"]
+
+    # Day 10 (Dec 21 - Inari Night 2 - UNBOOKED!)
+    d10 = by_day[10]
+    d10["title"] = "Inari Full Day: Lake Inari Ice Fishing & Aurora Night 2 (TO BOOK)"
+    d10["location"] = "Inari, Finland"
+    d10["coords"] = [68.9060, 27.0275]
+    d10["gmaps"] = gmaps("Inari Finland", 68.9060, 27.0275)
+    d10["distance"] = "0 km (Local tour transfers)"
+    d10["hotel"] = "Inari Wilderness Hotel / Aurora Cabin (NOT YET BOOKED — Night 2 of 2)"
+    d10["hotelStatus"] = "unbooked"
+    d10["bookingRef"] = "⚠️ NOT BOOKED (Dec 20–22) + Book Lake Inari Ice Fishing slot"
+    d10["hotelLinks"] = [
+        {"name": "Search Inari Hotels (Booking.com)", "url": "https://www.booking.com/city/fi/inari.html", "gmaps": gmaps("Inari Finland")}
+    ]
+    d10["customBookingCard"] = {
+        "name": "Inari Hotel / Wilderness Cabin (Night 2 of 2: Dec 20–22)",
+        "status": "unbooked",
+        "badge": "⚠️ NOT YET BOOKED",
+        "agency": "To Book (Booking.com / VisitInari)",
+        "dates": "Check-in Sun, Dec 20 → Check-out Tue, Dec 22 (Night 2)",
+        "address": "Inari Village / Lake Inari Shoreline, Finnish Lapland",
+        "action": "Book Lake Inari Snowmobile-Sleigh Ice Fishing tour (plus Dog Sledding if not done Dec 20)."
+    }
+    d10["foodGuide"] = food_db["Inari"]
+    d10["activities"] = "Zero-driving day in Inari: guided snowmobile-sleigh Ice Fishing on frozen Lake Inari (open-fire soup lunch); Siida Sámi Museum (indoors); Lake Inari Aurora Night 2."
+    d10["scheduleNotes"] = "Plan C: Prime far-north Lake Inari winter experiences with zero walking loops"
+    d10["trails"] = []
+    d10["hourlySchedule"] = [
+        {"time": "09:30 - 13:30", "activity": "Guided Lake Inari Snowmobile-Sleigh Ice Fishing + open-fire lunch on the ice (no walking).", "gmaps": gmaps("Visit Inari")},
+        {"time": "14:00 - 16:00", "activity": "Siida Sámi Museum & Nature Centre (warm indoor cultural visit) or Dog Sledding.", "gmaps": gmaps("Siida Sami Museum Inari")},
+        {"time": "18:30 - 20:30", "activity": "Dinner in Inari village.", "gmaps": gmaps("Restaurant Aanaar Inari")},
+        {"time": "21:00 - 01:00", "activity": "Lake Inari Aurora Night 2 (Myössäjärvi / Ukonselkä dark sky spots).", "gmaps": gmaps("Lake Inari Shoreline", 68.9080, 27.0500)}
+    ]
+    d10["drivingLegs"] = [
+        {"from": "Inari Hotel", "to": "Lake Inari Tour Base", "dist": "0–5 km", "time": "5 mins", "route": "Local", "gmaps": gmaps("Inari Finland")}
+    ]
+    d10["ticketCosts"] = [
+        {"item": "Lake Inari Snowmobile-Sleigh Ice Fishing Tour", "cost": "~€140–€180/pax", "url": "https://visitinari.fi/", "booked": False},
+        {"item": "Siida Sámi Museum Admission", "cost": "~€15/pax", "url": "https://siida.fi/en/", "booked": False}
+    ]
+    d10["auroraSpots"] = [
+        {"name": "Lake Inari North Horizon / Juutua Shore", "desc": "Zero city glare across frozen Lake Inari.", "coords": [68.9080, 27.0500], "gmaps": gmaps("Lake Inari Shoreline", 68.9080, 27.0500)}
+    ]
+    d10["supermarket"] = {"name": "K-Market Inari", "address": "Inarintie 40, 99870 Inari", "hours": "Mon Dec 21: 08:00 – 21:00", "gmaps": gmaps("K-Market Inari")}
+    d10["tags"] = ["Plan C", "⚠️ Hotel Not Booked", "⚠️ Tour Not Booked", "Ice Fishing", "Lake Inari"]
+
+    # Day 11 (Dec 22 - Inari -> Amethyst Mine -> Posio - MODIFY BEFORE DEC 16, 3 PM!)
+    d11 = by_day[11]
+    d11["title"] = "Inari → Lampivaara Amethyst Mine (14:30) → Posio"
+    d11["location"] = "Posio, Finland (via Luosto)"
+    d11["coords"] = [66.1089, 28.1633]
+    d11["gmaps"] = gmaps("Rantapolku 1 Posio", 66.1089, 28.1633)
+    d11["distance"] = "~381 km (5h 30m – 6h 15m via Luosto)"
+    d11["hotel"] = "Idyllic Sauna Cottage by the Lake (Rantapolku 1, Posio) — MODIFY TO DEC 22–23"
+    d11["hotelStatus"] = "modify"
+    d11["bookingRef"] = "✏️ MODIFY Posio Airbnb to Dec 22–23 BEFORE Dec 16, 3:00 PM (Free!)"
+    d11["customBookingCard"] = {
+        "name": "Idyllic Sauna Cottage by the Lake (Posio)",
+        "status": "modify",
+        "badge": "✏️ MODIFY BEFORE DEC 16, 3 PM",
+        "agency": "Airbnb",
+        "dates": "Currently Dec 21–23 → Shorten to Tue, Dec 22 – Wed, Dec 23 (1 Night)",
+        "address": "Rantapolku 1, Posio, Lappi 97900, Finland",
+        "action": "Free cancellation/change cutoff is Dec 16 @ 3:00 PM! Submit Airbnb reservation change to Dec 22–23 (and book 14:30 Amethyst Pendolino)."
+    }
+    d11["activities"] = "Leave Inari by 10:00–10:15 → Ukko-Luosto parking lot (~236 km, 3h–3h 30m); 14:30 Amethyst Pendolino snowcat tour (~2h, zero hiking); drive ~145 km (2h 25m–2h 45m) to Posio cottage; lakeside wood sauna & dock aurora (skip Korouoma 5 km loop)."
+    d11["scheduleNotes"] = "Plan C: Posio check-in shifted to Dec 22; stops at Lampivaara Amethyst Mine en route"
+    d11["trails"] = []
+    d11["hourlySchedule"] = [
+        {"time": "10:00 - 13:30", "activity": "Leave Inari by 10:00–10:15 → Drive E75 south to Ukko-Luosto parking lot (~236 km, ~3h–3h 30m).", "gmaps": gmaps("Ukko-Luosto Parking Lot", 67.1450, 26.8850)},
+        {"time": "14:30 - 16:30", "activity": "Board 14:30 Amethyst Pendolino heated snowcat up Lampivaara Fell (~2h tour & gem digging, no hiking).", "gmaps": gmaps("Lampivaara Amethyst Mine Luosto")},
+        {"time": "16:30 - 19:15", "activity": "Drive Ukko-Luosto → Posio cottage at Rantapolku 1 (~145 km, ~2h 25m–2h 45m).", "gmaps": gmaps("Rantapolku 1 Posio")},
+        {"time": "19:30 - 22:00", "activity": "Lakeside wood sauna & quiet aurora watch from Rantapolku dock on Lake Kitkajärvi.", "gmaps": gmaps("Rantapolku Posio", 66.1089, 28.1633)}
+    ]
+    d11["drivingLegs"] = [
+        {"from": "Inari", "to": "Ukko-Luosto Parking Lot", "dist": "~236 km", "time": "3h – 3h 30m", "route": "E75 / Road 962", "gmaps": gmaps("Inari to Luosto Finland")},
+        {"from": "Ukko-Luosto", "to": "Posio (Rantapolku 1)", "dist": "~145 km", "time": "2h 25m – 2h 45m", "route": "E75 / Road 81 / Posio", "gmaps": gmaps("Luosto to Posio Finland")}
+    ]
+    d11["ticketCosts"] = [
+        {"item": "Lampivaara Amethyst Mine 14:30 Pendolino (from Ukko-Luosto)", "cost": "~€45–€55/pax", "url": "https://www.amethystmine.fi/visits/winter/", "booked": False}
+    ]
+    d11["supermarket"] = {"name": "S-Market Posio", "address": "Posiontie 44 (1.2 km from Rantapolku 1)", "hours": "Tue Dec 22: 07:00 – 21:00", "gmaps": gmaps("S-Market Posio")}
+    d11["tags"] = ["Plan C", "✏️ Modify < Dec 16", "⚠️ Mine Slot To Book", "Amethyst Pendolino", "Lakeside Sauna"]
+
+    # Day 12 (Dec 23 - Riisitunturi Short Frozen Trees Walk -> Iso-Syöte)
+    d12 = by_day[12]
+    d12["title"] = "Riisitunturi Frozen Trees (Short Walk) → Iso-Syöte"
+    d12["distance"] = "~120 km (~1h 40m total)"
+    d12["activities"] = "10:00–12:00 peak twilight visit to Riisitunturi (GPS: Patoniementie 180, Posio) for a short 15–30 min out-and-back walk among tykky snow-monster trees (skip 4.3 km loop); drive ~1h 10m to Iso-Syöte Hakamajat Cottages; spa & dinner."
+    d12["trails"] = [
+        {
+            "name": "Riisitunturi Entrance Tykky Trees (Short Out-and-Back, No Full Loop)",
+            "distance": "0.5–1.5 km out-and-back (15–30 mins)",
+            "duration": "15–30 mins",
+            "elevation": "Gentle slope from car park",
+            "terrain": "Heavy frost-encrusted tykky spruce trees start right at the parking entrance. Set GPS to Patoniementie 180, Posio (avoid summer-road misroutes) and turn back whenever ready. Pack microspikes.",
+            "parkName": "Metsähallitus Riisitunturi National Park",
+            "parkUrl": "https://www.nationalparks.fi/riisitunturinp",
+            "trailheadGmaps": gmaps("Patoniementie 180 Posio")
+        }
+    ]
+    d12["hourlySchedule"] = [
+        {"time": "09:30 - 10:00", "activity": "Drive Posio cottage → Riisitunturi parking (Set GPS: Patoniementie 180, Posio, ~30 km, 25–30 mins).", "gmaps": gmaps("Patoniementie 180 Posio")},
+        {"time": "10:00 - 12:00", "activity": "Peak twilight (10:45–13:25): Easy 15–30 min out-and-back walk from entrance among frozen tykky trees (skip full loop).", "gmaps": gmaps("Patoniementie 180 Posio")},
+        {"time": "12:15 - 13:30", "activity": "Drive Riisitunturi → Iso-Syöte fell (~85–95 km, ~1h 10m).", "gmaps": gmaps("Posio to Iso-Syote")},
+        {"time": "16:00 - 18:30", "activity": "Check into Hakamajat Cottages (16:00–22:00) & relax at fell-top spa.", "gmaps": gmaps("Hakamajat Cottages Syote")},
+        {"time": "19:30 - 21:30", "activity": "Dinner at Restaurant Hilltop Iso-Syöte.", "gmaps": gmaps("Restaurant Hilltop Iso-Syote")}
+    ]
+    d12["drivingLegs"] = [
+        {"from": "Posio (Rantapolku 1)", "to": "Riisitunturi Parking (Patoniementie 180)", "dist": "~30 km", "time": "25–30 mins", "route": "Road 3470", "gmaps": gmaps("Patoniementie 180 Posio")},
+        {"from": "Riisitunturi", "to": "Iso-Syöte", "dist": "~90 km", "time": "~1h 10m", "route": "Road 863", "gmaps": gmaps("Posio to Iso-Syote")}
+    ]
+    d12["tags"] = ["Plan C", "Tykky Frozen Trees", "No Full Loop", "Confirmed Hotel"]
+
+    # Day 13 (Dec 24 - Iso-Syöte Glass Igloo): Drop Pyhitys 3.0 km hike
+    d13 = by_day[13]
+    d13["title"] = "Iso-Syöte Glass Igloo & Christmas Eve Feast (No Hikes)"
+    d13["activities"] = "Relaxed Christmas Eve on Iso-Syöte fell summit (drop Pyhitys 3.0 km hike); check into Syöte Igloos; private sauna, Christmas Eve gala feast, watch aurora from glass dome."
+    d13["trails"] = []
+    d13["hourlySchedule"] = [
+        {"time": "10:00 - 12:00", "activity": "Relaxed morning at Hakamajat / fell-top snowy trees right outside cabin (stock groceries at K-Market before 14:00!).", "gmaps": gmaps("K-Market Iso-Syote")},
+        {"time": "15:00 - 17:30", "activity": "Check into confirmed Syöte Igloos & private sauna session.", "gmaps": gmaps("Syote Igloos")},
+        {"time": "18:00 - 21:00", "activity": "Christmas Eve Gala Dinner at Hotel Iso-Syöte.", "gmaps": gmaps("Hotel Iso-Syote Restaurant")}
+    ]
+    d13["tags"] = ["Plan C", "Christmas Eve", "Glass Igloo", "Confirmed Hotel"]
+
+    # Day 14 (Dec 25 - Rovaniemi & VR Train): Drop Vikaköngäs 2.8 km loop
+    d14 = by_day[14]
+    d14["title"] = "Santa Claus Village & VR Sleeper Train (Zero Hikes)"
+    d14["activities"] = "Drive Iso-Syöte to Rovaniemi (~160 km, 2h–2h 15m); flat stroll at Santa Claus Village (drop Vikaköngäs 2.8 km loop); return Enterprise car at RVN @ 20:30; board 21:00 VR Sleeper Train."
+    d14["trails"] = []
+    d14["hourlySchedule"] = [
+        {"time": "10:00 - 12:15", "activity": "Drive Iso-Syöte → Rovaniemi (~160 km, 2h–2h 15m).", "gmaps": gmaps("Iso-Syote to Rovaniemi")},
+        {"time": "12:15 - 18:30", "activity": "Explore Santa Claus Village & Arctic Circle Post Office (flat & festive).", "gmaps": gmaps("Santa Claus Village Rovaniemi")},
+        {"time": "19:30 - 20:30", "activity": "Refuel & return Enterprise rental car at Rovaniemi Airport (RVN) by 20:30.", "gmaps": gmaps("Rovaniemi Airport")},
+        {"time": "21:00", "activity": "Board VR Santa Claus Express Sleeper Train 274 to Helsinki.", "gmaps": gmaps("Rovaniemi Railway Station")}
+    ]
+    d14["tags"] = ["Plan C", "Confirmed Train", "Christmas Day"]
+
+    # Day 20 (Dec 31 - Copenhagen): Flag SJ High-Speed Train if not yet booked
+    d20 = by_day[20]
+    d20["ticketCosts"] = [
+        {"item": "SJ High-Speed Train (Stockholm → Copenhagen Dec 31)", "cost": "Verify/Book", "url": "https://www.sj.se/en", "booked": False}
+    ] + d20.get("ticketCosts", [])
+
+    return days_c
+
+
+days_route_c = build_route_c(days_route_b)
+
 # Construct full payload
 payload = {
     "routes": {
+        "routeC": {"name": "Plan C: Max Abisko & Inari + Zero Heavy Loops (22 Days)", "days": days_route_c},
         "routeB": {"name": "Route B: High-Action Nature & Foodie Explorer (22 Days)", "days": days_route_b},
         "routeA": {"name": "Route A: Baseline Itinerary (Classic 22 Days)", "days": days_route_a}
     },
@@ -861,6 +1172,6 @@ enc_b64 = out.decode('utf-8').strip()
 with open('data.js', 'w', encoding='utf-8') as f:
     f.write(f'const encryptedItineraryData = "{enc_b64}";\n')
 
-print(f"✅ SUCCESSFULLY BUILT & ENCRYPTED ALL 22 DAYS FOR ROUTE A & ROUTE B!")
-print(f"Route A Days: {len(days_route_a)} | Route B Days: {len(days_route_b)}")
+print(f"✅ SUCCESSFULLY BUILT & ENCRYPTED ALL 22 DAYS FOR PLAN C, ROUTE B & ROUTE A!")
+print(f"Plan C Days: {len(days_route_c)} | Route B Days: {len(days_route_b)} | Route A Days: {len(days_route_a)}")
 print(f"Ciphertext length: {len(enc_b64)} bytes")
