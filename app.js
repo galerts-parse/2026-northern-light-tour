@@ -412,7 +412,7 @@ function renderTourPackageView(payload, activeRoute) {
             <span class="badge-tag confirmed">✅ Pick-up Day</span>
           </div>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 6px; margin-top: 6px; font-size: 0.82rem; color: #334155;">
-            <div><strong>Booking Agency:</strong> Enterprise Rent-A-Car</div>
+            <div><strong>Booking Agency:</strong> Enterprise Rent-A-Car (Conf: 2130932940)</div>
             <div><strong>Vehicle Class:</strong> VW Golf or Similar (Automatic)</div>
             <div><strong>Pick-up Location:</strong> Rovaniemi Airport (Sat Dec 12 @ 5:00 PM)</div>
             <div><strong>Return Location:</strong> Rovaniemi Airport (Fri Dec 25 @ 8:30 PM)</div>
@@ -428,7 +428,7 @@ function renderTourPackageView(payload, activeRoute) {
             <span class="badge-tag confirmed">✅ Drop-off Day</span>
           </div>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 6px; margin-top: 6px; font-size: 0.82rem; color: #334155;">
-            <div><strong>Booking Agency:</strong> Enterprise Rent-A-Car</div>
+            <div><strong>Booking Agency:</strong> Enterprise Rent-A-Car (Conf: 2130932940)</div>
             <div><strong>Drop-off Location:</strong> Rovaniemi Airport (Fri Dec 25 @ 8:30 PM)</div>
             <div><strong>Vehicle Class:</strong> VW Golf or Similar (Automatic)</div>
           </div>
@@ -467,7 +467,7 @@ function renderTourPackageView(payload, activeRoute) {
             <span class="badge-tag confirmed">✅ Confirmed</span>
           </div>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 6px; margin-top: 6px; font-size: 0.82rem; color: #334155;">
-            <div><strong>Booking Agency:</strong> Airbnb</div>
+            <div><strong>Booking Agency:</strong> Airbnb (Conf: HMKWJX2QWA)</div>
             <div><strong>Stay Duration:</strong> 1 Night (Check-in Sat Dec 12, Check-out Sun Dec 13)</div>
             <div><strong>Check-in:</strong> Sat, Dec 12 @ 3:00 PM</div>
             <div><strong>Check-out:</strong> Sun, Dec 13 @ 12:00 PM</div>
@@ -515,7 +515,7 @@ function renderTourPackageView(payload, activeRoute) {
             <span class="badge-tag confirmed">✅ Confirmed</span>
           </div>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 6px; margin-top: 6px; font-size: 0.82rem; color: #334155;">
-            <div><strong>Booking Agency:</strong> Airbnb</div>
+            <div><strong>Booking Agency:</strong> Airbnb (Conf: HM2B8KDQ4H)</div>
             <div><strong>Address:</strong> GAMMELGÅRDSVÄGEN 10 Lgh, Kiruna V 981 93, Sweden</div>
             <div><strong>Check-in:</strong> Wed, Dec 16 @ 3:00 PM</div>
             <div><strong>Check-out:</strong> Sat, Dec 19 @ 12:00 PM</div>
@@ -563,7 +563,7 @@ function renderTourPackageView(payload, activeRoute) {
             <span class="badge-tag confirmed">✅ Confirmed</span>
           </div>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 6px; margin-top: 6px; font-size: 0.82rem; color: #334155;">
-            <div><strong>Booking Agency:</strong> Booking.com</div>
+            <div><strong>Booking Agency:</strong> Booking.com (Conf: 5188.669.576)</div>
             <div><strong>Address:</strong> 18 Karsikkolammentie, 93280 Syöte, Finland</div>
             <div><strong>Hotel Phone:</strong> +358 40 5057096</div>
             <div><strong>Check-in:</strong> Wed, Dec 23 @ 16:00 – 22:00</div>
@@ -612,7 +612,7 @@ function renderTourPackageView(payload, activeRoute) {
             <span class="badge-tag confirmed">✅ Confirmed</span>
           </div>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 6px; margin-top: 6px; font-size: 0.82rem; color: #334155;">
-            <div><strong>Booking Agency:</strong> Booking.com</div>
+            <div><strong>Booking Agency:</strong> Booking.com (Conf: 6224.239.118)</div>
             <div><strong>Address:</strong> 13 Vilhonkatu, Kluuvi, 00100 Helsinki, Finland</div>
             <div><strong>Hotel Phone:</strong> +358 300 308401</div>
             <div><strong>Check-in:</strong> Sat, Dec 26 @ 16:00</div>
@@ -628,7 +628,7 @@ function renderTourPackageView(payload, activeRoute) {
             <span class="badge-tag confirmed">✅ Confirmed</span>
           </div>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 6px; margin-top: 6px; font-size: 0.82rem; color: #334155;">
-            <div><strong>Booking Agency:</strong> Booking.com</div>
+            <div><strong>Booking Agency:</strong> Booking.com (Conf: 6719.652.299)</div>
             <div><strong>Address:</strong> Kullasepa Street 11, Tallinn City-Centre, 10132 Tallinn, Estonia</div>
             <div><strong>Hotel Phone:</strong> +372 525 5321</div>
             <div><strong>Check-in:</strong> Sun, Dec 27 @ 16:00</div>
@@ -644,7 +644,7 @@ function renderTourPackageView(payload, activeRoute) {
             <span class="badge-tag confirmed">✅ Confirmed</span>
           </div>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 6px; margin-top: 6px; font-size: 0.82rem; color: #334155;">
-            <div><strong>Booking Agency:</strong> Tallink Silja Line</div>
+            <div><strong>Booking Agency:</strong> Tallink Silja Line (Conf: 75550929)</div>
             <div><strong>Vessel Name:</strong> M/S Baltic Queen</div>
             <div><strong>Route:</strong> Tallinn D-Terminal → Stockholm Värtahamnen</div>
             <div><strong>Departure:</strong> Mon, Dec 28 @ 18:00 (Check-in 17:00 at D-Terminal)</div>
@@ -661,7 +661,7 @@ function renderTourPackageView(payload, activeRoute) {
             <span class="badge-tag confirmed">✅ Confirmed</span>
           </div>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 6px; margin-top: 6px; font-size: 0.82rem; color: #334155;">
-            <div><strong>Booking Agency:</strong> Marriott Bonvoy Points</div>
+            <div><strong>Booking Agency:</strong> Marriott Bonvoy Points (Conf: 90629030)</div>
             <div><strong>Address:</strong> Tegelbacken 6, 101 23 Stockholm, Sweden</div>
             <div><strong>Hotel Phone:</strong> +46-8-4123400</div>
             <div><strong>Stay Duration:</strong> 2 Nights (Check-in Tue Dec 29 @ 16:00, Check-out Thu Dec 31 @ 12:00)</div>
@@ -671,8 +671,8 @@ function renderTourPackageView(payload, activeRoute) {
       `;
     } else if (dayNum === 20 || dayNum === 21) {
       const sjRemark = dayNum === 20 ? `
-        <div style="background: #fef3c7; border: 1px solid #fcd34d; border-radius: 6px; padding: 8px; margin-top: 6px; font-size: 0.82rem; color: #92400e;">
-          <strong>📌 BOOK LATER REMINDER:</strong> SJ High-Speed Train tickets for Dec 31 (Stockholm → Copenhagen) release ~90 days in advance in <strong>late September / early October 2026</strong>. Set an alert on <a href="https://www.sj.se/en" target="_blank" style="color: #b45309; font-weight:700;">SJ.se</a> or <a href="https://www.omio.com" target="_blank" style="color: #b45309; font-weight:700;">Omio.com</a>!
+        <div style="background: #f0fdf4; border: 1px solid #86efac; border-radius: 6px; padding: 8px; margin-top: 6px; font-size: 0.82rem; color: #166534;">
+          <strong>✅ CONFIRMED TRAIN (Dec 31):</strong> SJ X 2000 (Stockholm Central → Malmö Central 08:22–12:53) + Öresundståg (Malmö Central → Köpenhamn H 13:20–13:58 via Öresund Bridge) • 1,292 SEK (2 Pax).
         </div>
       ` : '';
 
@@ -683,7 +683,7 @@ function renderTourPackageView(payload, activeRoute) {
             <span class="badge-tag confirmed">✅ Confirmed</span>
           </div>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 6px; margin-top: 6px; font-size: 0.82rem; color: #334155;">
-            <div><strong>Booking Agency:</strong> Marriott Bonvoy Points</div>
+            <div><strong>Booking Agency:</strong> Marriott Bonvoy Points (Conf: 90492813)</div>
             <div><strong>Address:</strong> Helgolandsgade 14, 1653 Copenhagen, Denmark</div>
             <div><strong>Hotel Phone:</strong> +45 20353888</div>
             <div><strong>Stay Duration:</strong> 2 Nights (Check-in Thu Dec 31 @ 14:00, Check-out Sat Jan 02 @ 11:00)</div>

@@ -861,7 +861,7 @@ def build_route_c(days_b):
         {"time": "20:00 - 23:30", "activity": "Mountaintop Aurora Sky Station night chairlift (zero hiking).", "gmaps": gmaps("Aurora Sky Station Abisko")}
     ]
     d5["ticketCosts"] = [
-        {"item": "Arctic Dogsled Adventure (Musher for a day, 09:00–13:30)", "cost": "SEK 5,400 (PAID)", "url": "https://www.arcticdogsled.com/", "booked": True},
+        {"item": "Arctic Dogsled Adventure (Booking ID: XZTA-141226, 09:00–13:30)", "cost": "SEK 5,400 (PAID)", "url": "https://www.arcticdogsled.com/", "booked": True},
         {"item": "🔖 Bookmark to Revisit: STF Aurora Sky Station Night Visit (worth it vs self-drive?)", "cost": "~895 SEK", "url": "https://book.swedishtouristassociation.com/en/to-do/a2846678/abisko-stf-aurora-sky-station-night-visit/showdetails?_gl=1*1t3ad4v*_up*MQ..*_ga*MTQ4OTk4NTUwNS4xNzk3MjIzNDQ2*_ga_DPPWT4KB33*czE3OTcyMjM0NDUkbzEkZzAkdDE3OTcyMjM0NTEkajU0JGwwJGgyMTQ3MzMzMzc.#googtrans(en)", "booked": False}
     ]
     d5["decisionBookmark"] = {
@@ -897,7 +897,7 @@ def build_route_c(days_b):
         {"time": "21:00 - 01:00", "activity": "Peak Abisko Aurora Night 3 along E10 Lake Torneträsk / Kaisepakte clearings.", "gmaps": gmaps("Bjorkliden Overlook", 68.4064, 18.6811)}
     ]
     d7["ticketCosts"] = [
-        {"item": "Visit Abisko Snowmobile Adventure (Drive your own, 13:30)", "cost": "SEK 4,600 (PAID)", "url": "https://visitabisko.com/", "booked": True}
+        {"item": "Visit Abisko Snowmobile Adventure (Order: RB70GW0, 13:30)", "cost": "SEK 4,600 (PAID)", "url": "https://visitabisko.com/", "booked": True}
     ]
     d7["tags"] = ["Plan C", "✅ Snowmobile Paid", "Abisko Blue Hole", "Confirmed Hotel"]
 
@@ -910,7 +910,7 @@ def build_route_c(days_b):
     d8["distance"] = "~325 km (4h 15m – 4h 45m)"
     d8["hotel"] = "Motel SEO Muonio (Twin Room with Sauna)"
     d8["hotelStatus"] = "confirmed"
-    d8["bookingRef"] = "Booking.com (Confirmed — S$ 175, Free cancel until 1 day prior)"
+    d8["bookingRef"] = "Booking.com Conf: 5757.421.464 (S$ 175, Free cancel until 1 day prior)"
     d8["hotelLinks"] = [
         {"name": "Motel SEO Muonio (GPS)", "url": gmaps("Torniontie 6, 99300 Muonio, Finland", 67.95478, 23.68302), "gmaps": gmaps("Torniontie 6, 99300 Muonio, Finland", 67.95478, 23.68302)}
     ]
@@ -918,7 +918,7 @@ def build_route_c(days_b):
         "name": "Motel SEO Muonio (Twin Room with Private Sauna)",
         "status": "confirmed",
         "badge": "✅ CONFIRMED",
-        "agency": "Booking.com (S$ 175 / €125 — Free cancellation until 1 day before arrival)",
+        "agency": "Booking.com • Conf: 5757.421.464 (S$ 175 / €125)",
         "dates": "Check-in Sat, Dec 19 (16:00–21:00) → Check-out Sun, Dec 20 (until 12:00) (1 Night)",
         "address": "Torniontie 6, 99300 Muonio, Finland • Tel: +358 44 7056500",
         "action": "Sat reception closes 21:00 (notify ahead if late). Remember to cancel Kemi (Cozy Apartment by the Sea) + Sampo Icebreaker."
@@ -952,7 +952,7 @@ def build_route_c(days_b):
     d9["distance"] = "~272 km (3h 50m – 4h 30m)"
     d9["hotel"] = "Gold Digger's Timber (2BR Apt w/ Sauna, Ivalo/Inari)"
     d9["hotelStatus"] = "confirmed"
-    d9["bookingRef"] = "Booking.com (Confirmed — Non-refundable, S$ 520)"
+    d9["bookingRef"] = "Booking.com Conf: 5368.535.529 (Non-refundable, S$ 520)"
     d9["hotelLinks"] = [
         {"name": "Gold Digger's Timber (GPS)", "url": gmaps("250 Henrikintie A1, 99800 Inari, Finland", 68.68067, 27.59548), "gmaps": gmaps("250 Henrikintie A1, 99800 Inari, Finland", 68.68067, 27.59548)}
     ]
@@ -960,7 +960,7 @@ def build_route_c(days_b):
         "name": "Gold Digger's Timber (Two-Bedroom Apartment w/ Sauna)",
         "status": "confirmed",
         "badge": "✅ CONFIRMED",
-        "agency": "Booking.com (S$ 520 — Non-refundable)",
+        "agency": "Booking.com • Conf: 5368.535.529 (S$ 520 — Non-refundable)",
         "dates": "Check-in Sun, Dec 20 (16:00–00:00) → Check-out Tue, Dec 22 (06:00–11:00) (2 Nights)",
         "address": "250 Henrikintie A1, 99800 Inari (Kuusisaari / Ivalo), Finland • Tel: +358 44 2087194"
     }
@@ -993,7 +993,7 @@ def build_route_c(days_b):
     d10["distance"] = "~75 km local (Ivalo ↔ Inari village)"
     d10["hotel"] = "Gold Digger's Timber (Confirmed — Night 2 of 2)"
     d10["hotelStatus"] = "confirmed"
-    d10["bookingRef"] = "Booking.com (Confirmed) — ⚠️ Book Lake Inari Ice Fishing Slot"
+    d10["bookingRef"] = "Booking.com Conf: 5368.535.529 — ⚠️ Book Lake Inari Ice Fishing Slot"
     d10["hotelLinks"] = [
         {"name": "Gold Digger's Timber (GPS)", "url": gmaps("250 Henrikintie A1, 99800 Inari, Finland", 68.68067, 27.59548), "gmaps": gmaps("250 Henrikintie A1, 99800 Inari, Finland", 68.68067, 27.59548)}
     ]
@@ -1001,7 +1001,7 @@ def build_route_c(days_b):
         "name": "Gold Digger's Timber (Night 2 of 2)",
         "status": "confirmed",
         "badge": "✅ CONFIRMED",
-        "agency": "Booking.com",
+        "agency": "Booking.com • Conf: 5368.535.529",
         "dates": "Check-in Sun, Dec 20 → Check-out Tue, Dec 22 (Night 2)",
         "address": "250 Henrikintie A1, 99800 Inari (Kuusisaari / Ivalo), Finland • Tel: +358 44 2087194"
     }
@@ -1037,15 +1037,15 @@ def build_route_c(days_b):
     d11["distance"] = "~335 km (4h 45m – 5h 15m via Luosto)"
     d11["hotel"] = "Idyllic Sauna Cottage by the Lake (Rantapolku 1, Posio) — Change Sent for Dec 22–23"
     d11["hotelStatus"] = "modify"
-    d11["bookingRef"] = "✏️ CHANGE REQUEST SENT to Leena (Dec 22–23, S$ 211.91 SGD) — Awaiting Host Approval"
+    d11["bookingRef"] = "✏️ CHANGE REQUEST SENT (Conf: HMYPAMHXW9, Dec 22–23, S$ 211.91 SGD) — Awaiting Host Approval"
     d11["customBookingCard"] = {
         "name": "Idyllic Sauna Cottage by the Lake (Posio)",
         "status": "modify",
         "badge": "✏️ CHANGE REQUEST SENT",
-        "agency": "Airbnb (New price: S$ 211.91 SGD, -S$ 167.76 diff)",
+        "agency": "Airbnb • Conf: HMYPAMHXW9 (New price: S$ 211.91 SGD, -S$ 167.76 diff)",
         "dates": "Requested: Tue, Dec 22 – Wed, Dec 23 (1 Night; free cancel until Dec 17, 3:00 PM)",
         "address": "Rantapolku 1, Posio, Lappi 97900, Finland",
-        "action": "Change request sent to host Leena (awaiting acceptance). Lampivaara Amethyst Mine is confirmed & paid (€156.00)."
+        "action": "Change request sent to host (awaiting acceptance). Lampivaara Amethyst Mine is confirmed & paid (Ref: 10042357976, €156.00)."
     }
     d11["activities"] = "Check out Gold Digger's Timber by 11:00 → Ukko-Luosto parking lot (~190 km, ~2h 15m–2h 30m); 14:30 CONFIRMED Amethyst Pendolino snowcat tour (~2h, zero hiking); drive ~145 km (2h 25m) to Posio cottage; lakeside wood sauna & dock aurora."
     d11["scheduleNotes"] = "Plan C: Shorter 2h 15m drive from Ivalo/Kuusisaari makes 14:30 Amethyst Mine very relaxed"
@@ -1061,7 +1061,7 @@ def build_route_c(days_b):
         {"from": "Ukko-Luosto", "to": "Posio (Rantapolku 1)", "dist": "~145 km", "time": "2h 25m – 2h 45m", "route": "E75 / Road 81 / Posio", "gmaps": gmaps("Luosto to Posio Finland")}
     ]
     d11["ticketCosts"] = [
-        {"item": "Lampivaara Amethyst Mine Pendolino (Ukko-Luosto)", "cost": "€156.00 (PAID)", "url": "https://www.amethystmine.fi/visits/winter/", "booked": True}
+        {"item": "Lampivaara Amethyst Mine Pendolino (Ref: 10042357976, Ukko-Luosto)", "cost": "€156.00 (PAID)", "url": "https://www.amethystmine.fi/visits/winter/", "booked": True}
     ]
     d11["supermarket"] = {"name": "S-Market Posio", "address": "Posiontie 44 (1.2 km from Rantapolku 1)", "hours": "Tue Dec 22: 07:00 – 21:00", "gmaps": gmaps("S-Market Posio")}
     d11["tags"] = ["Plan C", "✏️ Change Request Sent", "✅ Mine Paid", "Amethyst Pendolino", "Lakeside Sauna"]
@@ -1121,11 +1121,11 @@ def build_route_c(days_b):
     ]
     d14["tags"] = ["Plan C", "Confirmed Train", "Christmas Day"]
 
-    # Day 20 (Dec 31 - Copenhagen): Flag SJ High-Speed Train if not yet booked
+    # Day 20 (Dec 31 - Copenhagen): Mark existing SJ Train ticket as confirmed & paid
     d20 = by_day[20]
-    d20["ticketCosts"] = [
-        {"item": "SJ High-Speed Train (Stockholm → Copenhagen Dec 31)", "cost": "Verify/Book", "url": "https://www.sj.se/en", "booked": False}
-    ] + d20.get("ticketCosts", [])
+    for t in d20.get("ticketCosts", []):
+        if "SJ Train" in t.get("item", ""):
+            t["booked"] = True
 
     return days_c
 

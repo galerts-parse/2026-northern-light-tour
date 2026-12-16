@@ -132,7 +132,7 @@ def build_days_route_b():
         },
         {
           "day": 10, "date": "Dec 21 (Mon)", "title": "Korouoma Frozen Waterfalls Canyon 5 km Loop Hike", "location": "Posio, Finland", "coords": [66.1089, 28.1633], "gmaps": gmaps("Korouoma Canyon Reserve", 66.1550, 28.1440),
-          "distance": "170 km (2h 15m)", "hotel": "Idyllic sauna cottage by the lake (Rantapolku 1, Posio)", "hotelStatus": "confirmed", "bookingRef": "Airbnb Ref: HMYPAMHXW9 (Host: Leena)",
+          "distance": "170 km (2h 15m)", "hotel": "Idyllic sauna cottage by the lake (Rantapolku 1, Posio)", "hotelStatus": "confirmed", "bookingRef": "Airbnb Ref: HMYPAMHXW9",
           "activities": "Drive Kemi to Posio; Korouoma Frozen Waterfalls Canyon 5 km loop hike (Koronjää trail past 60m giant blue icefalls & Mammoth Falls); check in at Rantapolku 1 cottage; lakeside sauna.",
           "scheduleNotes": "Route B Major Upgrade: Korouoma Canyon Frozen Icefalls Hike!", "tags": ["Korouoma Canyon", "Frozen Icefalls", "Mammoth Falls", "Canyon Hike"],
           "foodGuide": food_db["Posio"],
