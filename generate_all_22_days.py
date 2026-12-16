@@ -901,47 +901,47 @@ def build_route_c(days_b):
     ]
     d7["tags"] = ["Plan C", "✅ Snowmobile Paid", "Abisko Blue Hole", "Confirmed Hotel"]
 
-    # Day 8 (Dec 19 - Muonio, Finland - PENDING HOST APPROVAL!)
+    # Day 8 (Dec 19 - Motel SEO Muonio, Finland - CONFIRMED!)
     d8 = by_day[8]
-    d8["title"] = "Abisko → Muonio (Airbnb Pending) & Auroral Oval Night"
+    d8["title"] = "Abisko → Motel SEO Muonio & Auroral Oval Night"
     d8["location"] = "Muonio, Finland"
-    d8["coords"] = [67.9597, 23.6797]
-    d8["gmaps"] = gmaps("Muonio Finland", 67.9597, 23.6797)
+    d8["coords"] = [67.95478, 23.68302]
+    d8["gmaps"] = gmaps("Torniontie 6, 99300 Muonio, Finland", 67.95478, 23.68302)
     d8["distance"] = "~325 km (4h 15m – 4h 45m)"
-    d8["hotel"] = "Home in Muonio (Airbnb — Pending Host Henni Approval)"
-    d8["hotelStatus"] = "pending"
-    d8["bookingRef"] = "⏳ PENDING HOST (24h) — Airbnb Muonio (S$ 260.12) | Remember to cancel Kemi"
+    d8["hotel"] = "Motel SEO Muonio (Twin Room with Sauna)"
+    d8["hotelStatus"] = "confirmed"
+    d8["bookingRef"] = "Booking.com (Confirmed — S$ 175, Free cancel until 1 day prior)"
     d8["hotelLinks"] = [
-        {"name": "Airbnb Muonio", "url": "https://www.airbnb.com", "gmaps": gmaps("Muonio Finland")}
+        {"name": "Motel SEO Muonio (GPS)", "url": gmaps("Torniontie 6, 99300 Muonio, Finland", 67.95478, 23.68302), "gmaps": gmaps("Torniontie 6, 99300 Muonio, Finland", 67.95478, 23.68302)}
     ]
     d8["customBookingCard"] = {
-        "name": "Home in Muonio (Hosted by Henni)",
-        "status": "pending",
-        "badge": "⏳ PENDING HOST APPROVAL",
-        "agency": "Airbnb (S$ 260.12 SGD — Non-refundable once confirmed)",
-        "dates": "Check-in Sat, Dec 19 @ 3:00 PM → Check-out Sun, Dec 20 @ 11:00 AM (1 Night)",
-        "address": "Muonio, Finnish Lapland",
-        "action": "Awaiting host Henni's 24h response on Airbnb. Once confirmed, cancel Kemi (Cozy Apartment by the Sea) + Sampo Icebreaker."
+        "name": "Motel SEO Muonio (Twin Room with Private Sauna)",
+        "status": "confirmed",
+        "badge": "✅ CONFIRMED",
+        "agency": "Booking.com (S$ 175 / €125 — Free cancellation until 1 day before arrival)",
+        "dates": "Check-in Sat, Dec 19 (16:00–21:00) → Check-out Sun, Dec 20 (until 12:00) (1 Night)",
+        "address": "Torniontie 6, 99300 Muonio, Finland • Tel: +358 44 7056500",
+        "action": "Sat reception closes 21:00 (notify ahead if late). Remember to cancel Kemi (Cozy Apartment by the Sea) + Sampo Icebreaker."
     }
     d8["foodGuide"] = food_db["Muonio"]
-    d8["activities"] = "Leave Abisko ~09:30 via Kiruna & Karesuvanto/Muonio (~325 km, ~4h 15m); check into Home in Muonio @ 15:00; optional Arctic Sauna World @ Lake Jerisjärvi; dark-sky aurora watch."
-    d8["scheduleNotes"] = "Plan C Break: Muonio midpoint stopover between Abisko and Inari"
+    d8["activities"] = "Leave Abisko ~09:30 via Kiruna & Karesuvanto/Muonio (~325 km, ~4h 15m); check into Motel SEO Muonio (16:00–21:00) with private room sauna & kitchenette; dark-sky aurora watch around Lake Jerisjärvi / Muonio."
+    d8["scheduleNotes"] = "Plan C Break: Confirmed Motel SEO Muonio stopover between Abisko and Inari"
     d8["trails"] = []
     d8["hourlySchedule"] = [
         {"time": "09:30 - 14:15", "activity": "Drive Björkliden/Abisko → Kiruna → Muonio (~325 km, ~4h 15m–4h 45m winter drive).", "gmaps": gmaps("Bjorkliden to Muonio Finland")},
-        {"time": "15:00 - 16:30", "activity": "Check into Home in Muonio & warm rest.", "gmaps": gmaps("Muonio Finland")},
-        {"time": "17:00 - 19:30", "activity": "Optional Arctic Sauna World & dinner at Harriniva / Lake Jerisjärvi.", "gmaps": gmaps("Harriniva Hotels Safaris Muonio")},
+        {"time": "16:00 - 17:30", "activity": "Check into Motel SEO Muonio (Torniontie 6; Sat reception 08:00–21:00) & private sauna.", "gmaps": gmaps("Torniontie 6, 99300 Muonio, Finland", 67.95478, 23.68302)},
+        {"time": "18:00 - 20:00", "activity": "Dinner at SEO Muonio or Harriniva / Lake Jerisjärvi.", "gmaps": gmaps("Harriniva Hotels Safaris Muonio")},
         {"time": "21:00 - 00:30", "activity": "Self-drive aurora watch around Lake Jerisjärvi / Muonio dark clearings.", "gmaps": gmaps("Lake Jerisjarvi Muonio", 67.9350, 23.9800)}
     ]
     d8["drivingLegs"] = [
-        {"from": "Abisko / Björkliden", "to": "Muonio", "dist": "~325 km", "time": "4h 15m – 4h 45m", "route": "E10 / Route 99 / E8", "gmaps": gmaps("Bjorkliden to Muonio Finland")}
+        {"from": "Abisko / Björkliden", "to": "Motel SEO Muonio", "dist": "~325 km", "time": "4h 15m – 4h 45m", "route": "E10 / Route 99 / E8", "gmaps": gmaps("Bjorkliden to Muonio Finland")}
     ]
     d8["ticketCosts"] = []
     d8["auroraSpots"] = [
         {"name": "Lake Jerisjärvi / Muonio Clearings", "desc": "Dark frozen lake horizon just outside Muonio.", "coords": [67.9350, 23.9800], "gmaps": gmaps("Lake Jerisjarvi Muonio", 67.9350, 23.9800)}
     ]
     d8["supermarket"] = {"name": "K-Supermarket Muonio", "address": "Puthaanrannantie 12, 99300 Muonio", "hours": "Sat Dec 19: 08:00 – 21:00", "gmaps": gmaps("K-Supermarket Muonio")}
-    d8["tags"] = ["Plan C", "⏳ Airbnb Pending", "Auroral Oval", "Cancel Kemi"]
+    d8["tags"] = ["Plan C", "Confirmed Hotel", "Private Sauna", "Auroral Oval"]
 
     # Day 9 (Dec 20 - Inari / Ivalo Gold Digger's Timber Night 1 - CONFIRMED!)
     d9 = by_day[9]
