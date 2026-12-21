@@ -901,88 +901,92 @@ def build_route_c(days_b):
     ]
     d7["tags"] = ["Plan C", "✅ Snowmobile Paid", "Abisko Blue Hole", "Confirmed Hotel"]
 
-    # Day 8 (Dec 19 - Motel SEO Muonio, Finland - CONFIRMED!)
+    # Day 8 (Dec 19 - ACTUAL: Abisko -> Crow Creek Cabins, Inari)
     d8 = by_day[8]
-    d8["title"] = "Abisko → Motel SEO Muonio & Auroral Oval Night"
-    d8["location"] = "Muonio, Finland"
-    d8["coords"] = [67.95478, 23.68302]
-    d8["gmaps"] = gmaps("Torniontie 6, 99300 Muonio, Finland", 67.95478, 23.68302)
-    d8["distance"] = "~325 km (4h 15m – 4h 45m)"
-    d8["hotel"] = "Motel SEO Muonio (Twin Room with Sauna)"
+    d8["title"] = "Abisko → Crow Creek Cabins (Inari)"
+    d8["location"] = "Inari, Finland"
+    d8["coords"] = [68.91252, 27.01446]
+    d8["gmaps"] = gmaps("Crow Creek Cabins, Sarviniementie 23, 99870 Inari, Finland", 68.91252, 27.01446)
+    d8["distance"] = "~555 km (8h – 9h winter drive)"
+    d8["hotel"] = "Crow Creek Cabins (Inari)"
     d8["hotelStatus"] = "confirmed"
-    d8["bookingRef"] = "Booking.com Conf: 5757.421.464 (S$ 175, Free cancel until 1 day prior)"
+    d8["bookingRef"] = "Confirmed & Stayed (Replaced Motel SEO Muonio)"
     d8["hotelLinks"] = [
-        {"name": "Motel SEO Muonio (GPS)", "url": gmaps("Torniontie 6, 99300 Muonio, Finland", 67.95478, 23.68302), "gmaps": gmaps("Torniontie 6, 99300 Muonio, Finland", 67.95478, 23.68302)}
+        {"name": "Crow Creek Cabins (GPS)", "url": gmaps("Crow Creek Cabins, Sarviniementie 23, 99870 Inari, Finland", 68.91252, 27.01446), "gmaps": gmaps("Crow Creek Cabins, Sarviniementie 23, 99870 Inari, Finland", 68.91252, 27.01446)}
     ]
     d8["customBookingCard"] = {
-        "name": "Motel SEO Muonio (Twin Room with Private Sauna)",
+        "name": "Crow Creek Cabins (Inari)",
         "status": "confirmed",
-        "badge": "✅ CONFIRMED",
-        "agency": "Booking.com • Conf: 5757.421.464 (S$ 175 / €125)",
-        "dates": "Check-in Sat, Dec 19 (16:00–21:00) → Check-out Sun, Dec 20 (until 12:00) (1 Night)",
-        "address": "Torniontie 6, 99300 Muonio, Finland • Tel: +358 44 7056500",
-        "action": "Sat reception closes 21:00 (notify ahead if late). Remember to cancel Kemi (Cozy Apartment by the Sea) + Sampo Icebreaker."
+        "badge": "✅ STAYED",
+        "agency": "Cabin Stay in Inari Village (Replaced Motel SEO Muonio)",
+        "dates": "Check-in Sat, Dec 19 → Check-out Sun, Dec 20 (1 Night)",
+        "address": "Sarviniementie 23, 99870 Inari, Finland",
+        "action": "Completed! Positioned in Inari village for Sunday's Kirkenes King Crab Safari day trip."
     }
-    d8["foodGuide"] = food_db["Muonio"]
-    d8["activities"] = "Leave Abisko ~09:30 via Kiruna & Karesuvanto/Muonio (~325 km, ~4h 15m); check into Motel SEO Muonio (16:00–21:00) with private room sauna & kitchenette; dark-sky aurora watch around Lake Jerisjärvi / Muonio."
-    d8["scheduleNotes"] = "Plan C Break: Confirmed Motel SEO Muonio stopover between Abisko and Inari"
+    d8["foodGuide"] = food_db["Inari"]
+    d8["activities"] = "Drove from Abisko across Lapland to Inari (~555 km, 8–9h winter drive); checked into Crow Creek Cabins (Sarviniementie 23) to rest up before Sunday's Kirkenes King Crab Safari."
+    d8["scheduleNotes"] = "Plan C Actual: Drove Abisko → Inari & rested at Crow Creek Cabins"
     d8["trails"] = []
     d8["hourlySchedule"] = [
-        {"time": "09:30 - 14:15", "activity": "Drive Björkliden/Abisko → Kiruna → Muonio (~325 km, ~4h 15m–4h 45m winter drive).", "gmaps": gmaps("Bjorkliden to Muonio Finland")},
-        {"time": "16:00 - 17:30", "activity": "Check into Motel SEO Muonio (Torniontie 6; Sat reception 08:00–21:00) & private sauna.", "gmaps": gmaps("Torniontie 6, 99300 Muonio, Finland", 67.95478, 23.68302)},
-        {"time": "18:00 - 20:00", "activity": "Dinner at SEO Muonio or Harriniva / Lake Jerisjärvi.", "gmaps": gmaps("Harriniva Hotels Safaris Muonio")},
-        {"time": "21:00 - 00:30", "activity": "Self-drive aurora watch around Lake Jerisjärvi / Muonio dark clearings.", "gmaps": gmaps("Lake Jerisjarvi Muonio", 67.9350, 23.9800)}
+        {"time": "08:30 - 18:00", "activity": "Drive Björkliden/Abisko → Kiruna → Karesuando → Hetta → Inari (~555 km, 8–9h winter drive; +1h timezone into Finland).", "gmaps": gmaps("Abisko to Inari Finland")},
+        {"time": "18:00 - 19:30", "activity": "Check into Crow Creek Cabins (Sarviniementie 23, Inari) & rest after the long Arctic drive.", "gmaps": gmaps("Crow Creek Cabins, Sarviniementie 23, 99870 Inari, Finland", 68.91252, 27.01446)},
+        {"time": "19:30 - 21:00", "activity": "Dinner in Inari village / cabin.", "gmaps": gmaps("Inari Finland")},
+        {"time": "21:30 - 00:00", "activity": "Dark-sky aurora watch around Inari / Lake Inari.", "gmaps": gmaps("Lake Inari Shoreline", 68.9080, 27.0500)}
     ]
     d8["drivingLegs"] = [
-        {"from": "Abisko / Björkliden", "to": "Motel SEO Muonio", "dist": "~325 km", "time": "4h 15m – 4h 45m", "route": "E10 / Route 99 / E8", "gmaps": gmaps("Bjorkliden to Muonio Finland")}
+        {"from": "Abisko / Björkliden", "to": "Crow Creek Cabins (Inari)", "dist": "~555 km", "time": "8h – 9h", "route": "E10 / Karesuando / Route 93 & 955", "gmaps": gmaps("Abisko to Inari Finland")}
     ]
     d8["ticketCosts"] = []
     d8["auroraSpots"] = [
-        {"name": "Lake Jerisjärvi / Muonio Clearings", "desc": "Dark frozen lake horizon just outside Muonio.", "coords": [67.9350, 23.9800], "gmaps": gmaps("Lake Jerisjarvi Muonio", 67.9350, 23.9800)}
+        {"name": "Lake Inari / Crow Creek Surroundings", "desc": "Dark Arctic forest and frozen Lake Inari shoreline around Inari village.", "coords": [68.9080, 27.0500], "gmaps": gmaps("Lake Inari Shoreline", 68.9080, 27.0500)}
     ]
-    d8["supermarket"] = {"name": "K-Supermarket Muonio", "address": "Puthaanrannantie 12, 99300 Muonio", "hours": "Sat Dec 19: 08:00 – 21:00", "gmaps": gmaps("K-Supermarket Muonio")}
-    d8["tags"] = ["Plan C", "Confirmed Hotel", "Private Sauna", "Auroral Oval"]
+    d8["supermarket"] = {"name": "K-Market Inari", "address": "Inarintie 40, 99870 Inari", "hours": "Sat Dec 19: 08:00 – 21:00", "gmaps": gmaps("K-Market Inari")}
+    d8["tags"] = ["Plan C", "✅ Completed", "Crow Creek Cabins", "Inari Base"]
 
-    # Day 9 (Dec 20 - Inari / Ivalo Gold Digger's Timber Night 1 - CONFIRMED!)
+    # Day 9 (Dec 20 - ACTUAL: Kirkenes King Crab Safari, Town Center, Russian Border & Norway Shopping -> Gold Digger's Timber)
     d9 = by_day[9]
-    d9["title"] = "Muonio → Inari (Gold Digger's Timber) & Aurora Night 1"
-    d9["location"] = "Inari / Ivalo (Kuusisaari), Finland"
-    d9["coords"] = [68.68067, 27.59548]
-    d9["gmaps"] = gmaps("250 Henrikintie A1, 99800 Inari, Finland", 68.68067, 27.59548)
-    d9["distance"] = "~272 km (3h 50m – 4h 30m)"
+    d9["title"] = "Kirkenes King Crab Safari, Russian Border & Shopping → Gold Digger's Timber"
+    d9["location"] = "Kirkenes, Norway (Day Trip) → Inari / Ivalo, Finland"
+    d9["coords"] = [69.6768, 29.9040]
+    d9["gmaps"] = gmaps("Snowhotel Kirkenes, Sandnesdalen 14, 9910 Bjornevatn, Norway", 69.6768, 29.9040)
+    d9["distance"] = "~465 km roundtrip (~7h total driving)"
     d9["hotel"] = "Gold Digger's Timber (2BR Apt w/ Sauna, Ivalo/Inari)"
     d9["hotelStatus"] = "confirmed"
-    d9["bookingRef"] = "Booking.com Conf: 5368.535.529 (Non-refundable, S$ 520)"
+    d9["bookingRef"] = "Booking.com Conf: 5368.535.529 (Confirmed — Night 1 of 2)"
     d9["hotelLinks"] = [
         {"name": "Gold Digger's Timber (GPS)", "url": gmaps("250 Henrikintie A1, 99800 Inari, Finland", 68.68067, 27.59548), "gmaps": gmaps("250 Henrikintie A1, 99800 Inari, Finland", 68.68067, 27.59548)}
     ]
     d9["customBookingCard"] = {
         "name": "Gold Digger's Timber (Two-Bedroom Apartment w/ Sauna)",
         "status": "confirmed",
-        "badge": "✅ CONFIRMED",
-        "agency": "Booking.com • Conf: 5368.535.529 (S$ 520 — Non-refundable)",
+        "badge": "✅ STAYED / NIGHT 1",
+        "agency": "Booking.com • Conf: 5368.535.529",
         "dates": "Check-in Sun, Dec 20 (16:00–00:00) → Check-out Tue, Dec 22 (06:00–11:00) (2 Nights)",
-        "address": "250 Henrikintie A1, 99800 Inari (Kuusisaari / Ivalo), Finland • Tel: +358 44 2087194"
+        "address": "250 Henrikintie A1, 99800 Inari (Kuusisaari / Ivalo), Finland"
     }
     d9["foodGuide"] = food_db["Inari"]
-    d9["activities"] = "Drive Muonio → Gold Digger's Timber (~272 km, ~4h); check in @ 16:00, private river-view sauna & dinner; Lake Inari / Kuusisaari aurora watch."
-    d9["scheduleNotes"] = "Plan C: Confirmed 2-night Inari/Ivalo base along Ivalo River"
+    d9["activities"] = "Day trip from Crow Creek Cabins (Inari) to Kirkenes, Norway: Snowhotel Kirkenes King Crab Safari (Låven Restaurant), Kirkenes town center, Norway–Russia border (Storskog), and Norwegian supermarket shopping before driving back south to Gold Digger's Timber."
+    d9["scheduleNotes"] = "Plan C Actual: Kirkenes Norway Day Trip (King Crab + Town Center + Russian Border + Supermarket) → Gold Digger's Timber"
     d9["trails"] = []
     d9["hourlySchedule"] = [
-        {"time": "11:00 - 15:30", "activity": "Check out Muonio @ 11:00 → Drive Muonio → Gold Digger's Timber (250 Henrikintie A1, ~272 km, ~3h 50m–4h 30m).", "gmaps": gmaps("Muonio to Ivalo Finland")},
-        {"time": "16:00 - 18:30", "activity": "Check into Gold Digger's Timber (inform host of arrival time) & enjoy private sauna.", "gmaps": gmaps("250 Henrikintie A1, 99800 Inari, Finland", 68.68067, 27.59548)},
-        {"time": "19:00 - 21:00", "activity": "Dinner in Ivalo or home-cooked feast in apartment kitchen.", "gmaps": gmaps("K-Supermarket Ivalo")},
-        {"time": "21:30 - 01:00", "activity": "Self-drive aurora hunt toward Lake Inari shoreline / Ukonselkä pull-outs.", "gmaps": gmaps("Lake Inari Shoreline", 68.9080, 27.0500)}
+        {"time": "09:00 FI - 12:00 NO", "activity": "Drive Crow Creek Cabins (Inari) → Kaamanen → Näätämö (fuel) → Snowhotel Kirkenes (~200 km, ~3–3.5h; +1h timezone gain into Norway).", "gmaps": gmaps("Snowhotel Kirkenes, Sandnesdalen 14, 9910 Bjornevatn, Norway", 69.6768, 29.9040)},
+        {"time": "13:15 - 16:15 NO", "activity": "COMPLETED: Snowhotel Kirkenes King Crab Safari (meet at Låven Restaurant, Sandnesdalen 14 — frozen fjord snowmobile sled & fresh king crab feast).", "gmaps": gmaps("Snowhotel Kirkenes, Sandnesdalen 14, 9910 Bjornevatn, Norway", 69.6768, 29.9040)},
+        {"time": "16:15 - 17:45 NO", "activity": "Explore Kirkenes Town Center, visit the Norway–Russia Border (Storskog E105), and shop at Norwegian supermarkets (Kiwi Kirkenes / Rema 1000 Hesseng).", "gmaps": gmaps("Storskog Border Station Norway", 69.6578, 30.2058)},
+        {"time": "17:45 NO - 22:15 FI", "activity": "Drive Kirkenes → Näätämö → Inari → Gold Digger's Timber (250 Henrikintie A1, ~235 km, ~3.5–4h; -1h timezone back to Finland) & check in.", "gmaps": gmaps("250 Henrikintie A1, 99800 Inari, Finland", 68.68067, 27.59548)}
     ]
     d9["drivingLegs"] = [
-        {"from": "Muonio", "to": "Gold Digger's Timber (Inari/Ivalo)", "dist": "~272 km", "time": "3h 50m – 4h 30m", "route": "Route 79 / Route 955 / E75", "gmaps": gmaps("Muonio to Ivalo Finland")}
+        {"from": "Crow Creek Cabins (Inari)", "to": "Snowhotel Kirkenes (Låven Restaurant)", "dist": "~200 km", "time": "3h – 3h 30m (+1h gain)", "route": "E75 / Kaamanen / Route 971 / E6", "gmaps": gmaps("Inari to Snowhotel Kirkenes")},
+        {"from": "Snowhotel Kirkenes", "to": "Storskog (Russian Border) & Kirkenes Center", "dist": "~30 km", "time": "30–40 mins local", "route": "E105 / Kirkenes", "gmaps": gmaps("Storskog Border Station Norway", 69.6578, 30.2058)},
+        {"from": "Kirkenes, Norway", "to": "Gold Digger's Timber (Ivalo/Kuusisaari)", "dist": "~235 km", "time": "3h 30m – 4h (-1h loss)", "route": "E6 / Route 971 / E75", "gmaps": gmaps("Kirkenes to Ivalo Finland")}
     ]
-    d9["ticketCosts"] = []
+    d9["ticketCosts"] = [
+        {"item": "Snowhotel Kirkenes King Crab Safari (Låven Restaurant)", "cost": "NOK 3,475/pax (~3h)", "url": "https://www.snowresortkirkenes.com/", "booked": True}
+    ]
     d9["auroraSpots"] = [
-        {"name": "Lake Inari / Ukonselkä Shoreline Laybys", "desc": "Huge unobstructed northern horizon over frozen Lake Inari (~30 mins north).", "coords": [68.9080, 27.0500], "gmaps": gmaps("Lake Inari Shoreline", 68.9080, 27.0500)}
+        {"name": "Lake Inari / Route 971 Return Horizon", "desc": "Zero city glare across northern Lapland & frozen Lake Inari on the drive back.", "coords": [68.9080, 27.0500], "gmaps": gmaps("Lake Inari Shoreline", 68.9080, 27.0500)}
     ]
-    d9["supermarket"] = {"name": "K-Supermarket Ivalo", "address": "Ivalontie 20, 99800 Ivalo (near Gold Digger's Timber)", "hours": "Sun Dec 20: 10:00 – 21:00", "gmaps": gmaps("K-Supermarket Ivalo")}
-    d9["tags"] = ["Plan C", "Confirmed Hotel", "River Sauna", "Lake Inari"]
+    d9["supermarket"] = {"name": "Kiwi Kirkenes / Rema 1000 Hesseng (Norway)", "address": "Hans Væggers vei 20, 9901 Kirkenes / E. K. Andersons vei 1, Hesseng", "hours": "Sun Dec 20: Kirkenes Norway Shopping Stop", "gmaps": gmaps("Kiwi Kirkenes", 69.7248, 30.0698)}
+    d9["tags"] = ["Plan C", "✅ Completed", "Kirkenes King Crab", "Russian Border", "Norway Shopping"]
 
     # Day 10 (Dec 21 - Inari Night 2 - CONFIRMED HOTEL, ICE FISHING TO BOOK!)
     d10 = by_day[10]

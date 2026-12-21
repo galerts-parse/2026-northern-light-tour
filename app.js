@@ -391,7 +391,7 @@ function renderTourPackageView(payload, activeRoute) {
       </div>
       ${currentRouteKey === 'routeC' ? `
         <div style="margin-top: 10px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 12px; font-size: 0.84rem; color: #334155;">
-          <strong>Confirmed & Paid Updates:</strong> ✅ Kiruna Huskies (Dec 16, 09:00–13:30) • ✅ Visit Abisko Snowmobile (Dec 18, 13:30) • ✅ Motel SEO Muonio (Dec 19–20) • ✅ Gold Digger's Timber Inari/Ivalo (Dec 20–22) • ✅ Lampivaara Amethyst Mine (Dec 22, €156). <strong>Remember to cancel:</strong> Kemi (Cozy Apartment by the Sea, Dec 19–21) + Sampo Icebreaker (if booked).
+          <strong>Confirmed & Paid Updates:</strong> ✅ Kiruna Huskies (Dec 16, 09:00–13:30) • ✅ Visit Abisko Snowmobile (Dec 18, 13:30) • ✅ Crow Creek Cabins Inari (Dec 19–20) • ✅ Kirkenes King Crab Safari, Russian Border & Norway Shopping (Dec 20) • ✅ Gold Digger's Timber Inari/Ivalo (Dec 20–22) • ✅ Lampivaara Amethyst Mine (Dec 22, €156).
         </div>
       ` : ''}
     `;
