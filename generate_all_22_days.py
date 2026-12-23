@@ -551,7 +551,7 @@ base_22_days = [
   {
     "day": 15, "date": "Dec 26 (Sat)", "title_a": "Helsinki Architecture & Löyly Waterfront Sauna", "title_b": "Oodi Library, Rock Church & Löyly Baltic Sauna Experience",
     "location": "Helsinki, Finland", "coords": [60.1699, 24.9384], "distance": "0 km (Tram/Walk)",
-    "hotel": "Scandic Grand Central Helsinki", "hotelStatus": "confirmed", "bookingRef": "Booking.com (Confirmed)",
+    "hotel": "Scandic Grand Central Helsinki", "hotelStatus": "confirmed", "bookingRef": "Confirmed (SGD 123)",
     "hotelLinks": [{"name": "Scandic Grand Central Helsinki", "url": "https://www.scandichotels.com/hotels/finland/helsinki/scandic-grand-central-helsinki", "gmaps": gmaps("Scandic Grand Central Helsinki")}],
     "food": food_db["Helsinki"],
     "activities_a": "Arrive Helsinki 9:15 AM via VR train; explore Oodi Central Library & Rock Church; afternoon seaside smoke sauna & Baltic ice dip at Löyly.",
@@ -581,8 +581,8 @@ base_22_days = [
   {
     "day": 16, "date": "Dec 27 (Sun)", "title_a": "Baltic Ferry & Tallinn Medieval Old Town Walking Tour", "title_b": "Tallinn UNESCO Old Town Pedestrian Tour & Medieval Banquet",
     "location": "Tallinn, Estonia", "coords": [59.4370, 24.7536], "distance": "0 km (Pedestrian Walk)",
-    "hotel": "Tallinn City Apartments - Town Hall Square", "hotelStatus": "confirmed", "bookingRef": "Booking.com (Confirmed)",
-    "hotelLinks": [{"name": "Tallinn City Apartments", "url": "https://www.booking.com/hotel/ee/tallinn-city-apartments.html", "gmaps": gmaps("Tallinn City Apartments Town Hall Square")}],
+    "hotel": "Rixwell Collection Savoy Boutique Hotel", "hotelStatus": "confirmed", "bookingRef": "Confirmed (SGD 88)",
+    "hotelLinks": [{"name": "Rixwell Collection Savoy Boutique Hotel", "url": "https://www.rixwell.com", "gmaps": gmaps("Rixwell Collection Savoy Boutique Hotel, Suur-Karja 17, Tallinn", 59.434959, 24.746586)}],
     "food": food_db["Tallinn"],
     "activities_a": "Morning 2h Megastar ferry across Baltic Sea; explore UNESCO medieval Old Town, Town Hall Christmas Market & Toompea Hill vista.",
     "activities_b": "Morning 2h Megastar ferry to Tallinn; 100% pedestrian walking tour of UNESCO Medieval Old Town: Town Hall Christmas Market, Toompea Castle, Alexander Nevsky Cathedral, Kohtuotsa panoramic lookout & Olde Hansa medieval banquet.",
@@ -592,12 +592,12 @@ base_22_days = [
     ],
     "sched_b": [
       {"time": "10:30 - 12:30", "activity": "Megastar Ferry transit across Baltic Sea to Tallinn.", "gmaps": gmaps("Tallinn Passenger Port")},
-      {"time": "13:00 - 13:45", "activity": "Check into Tallinn City Apartments in Old Town.", "gmaps": gmaps("Tallinn City Apartments Town Hall Square")},
+      {"time": "13:00 - 13:45", "activity": "Check into Rixwell Collection Savoy Boutique Hotel (Suur-Karja 17, Old Town).", "gmaps": gmaps("Rixwell Collection Savoy Boutique Hotel, Suur-Karja 17, Tallinn", 59.434959, 24.746586)},
       {"time": "14:00 - 16:00", "activity": "Town Hall Square (Raekoja plats) Christmas Market & 1422 Raeapteek (Europe's oldest pharmacy).", "gmaps": gmaps("Tallinn Town Hall Square", 59.4373, 24.7451)},
       {"time": "16:00 - 17:45", "activity": "Toompea Hill, Alexander Nevsky Cathedral & Patkuli / Kohtuotsa panoramic city lookouts.", "gmaps": gmaps("Kohtuotsa Viewing Platform Tallinn", 59.4370, 24.7400)},
       {"time": "18:30 - 20:30", "activity": "Medieval Feast at Olde Hansa (15th-century candlelit tavern) / Kompressor Pancake Pub.", "gmaps": gmaps("Olde Hansa Tallinn")}
     ],
-    "legs": [{"from": "Tallinn Port", "to": "Tallinn City Apartments", "dist": "1.2 km", "time": "15 mins walk", "route": "Old Town Walk", "gmaps": gmaps("Tallinn Port to Kullasepa Street Tallinn")}],
+    "legs": [{"from": "Tallinn Port", "to": "Rixwell Collection Savoy Boutique Hotel", "dist": "1.6 km", "time": "18-20 mins walk", "route": "Old Town Walk", "gmaps": gmaps("Tallinn Port to Suur-Karja 17 Tallinn")}],
     "tickets": [
       {"item": "Megastar Ferry Ticket", "cost": "~€32 (Dep 10:30 AM)", "url": "https://www.tallinksilja.com/en"},
       {"item": "Raeapteek Oldest Pharmacy", "cost": "Free (Open 10:00-18:00)", "url": "https://raeapteek.ee/en/"},
@@ -790,7 +790,7 @@ supermarket_db = {
     13: {"name": "K-Market Iso-Syöte", "address": "Romekievarintie 1 (2 km from Igloos)", "hours": "🎄 Thu Dec 24 (Christmas Eve): 08:00 – 14:00 (Short Holiday Hours! Stock up early!)", "gmaps": gmaps("K-Market Iso-Syote")},
     14: {"name": "S-Market Rovaniemi Railway Station", "address": "Rovaniemi Railway Station hall", "hours": "🎄 Fri Dec 25 (Christmas Day): 10:00 – 18:00 (Station Market Open)", "gmaps": gmaps("S-Market Rovaniemi Railway Station")},
     15: {"name": "S-Market Helsinki Central Station (Kluuvi)", "address": "Helsinki Station / Kluuvi basement (2 mins walk from Scandic)", "hours": "🎁 Sat Dec 26 (Boxing Day): 09:00 – 22:00", "gmaps": gmaps("S-Market Helsinki Central Station")},
-    16: {"name": "Rimi Express Old Town Tallinn", "address": "Aia 7, Tallinn Old Town (450m / 6 mins walk from apt)", "hours": "Sun Dec 27: 08:00 – 22:00", "gmaps": gmaps("Rimi Express Old Town Tallinn")},
+    16: {"name": "Rimi Express Old Town Tallinn", "address": "Aia 7, Tallinn Old Town (~500m / 6 mins walk from hotel)", "hours": "Sun Dec 27: 08:00 – 22:00", "gmaps": gmaps("Rimi Express Old Town Tallinn")},
     17: {"name": "Rimi Express D-Terminal Tallinn", "address": "Lootsi 8, Tallinn D-Terminal (200m before boarding)", "hours": "Mon Dec 28: 08:00 – 21:00", "gmaps": gmaps("Rimi Express D-Terminal Tallinn")},
     18: {"name": "Coop Centralstationen Stockholm", "address": "Stockholm Central lower concourse (250m / 3 mins walk from Sheraton)", "hours": "Tue Dec 29: 06:00 – 23:00", "gmaps": gmaps("Coop Centralstationen Stockholm")},
     19: {"name": "Hemköp Stockholm City", "address": "Klarabergsgatan 50 (400m / 5 mins walk from Sheraton)", "hours": "Wed Dec 30: 07:00 – 22:00", "gmaps": gmaps("Hemkop Stockholm City")},

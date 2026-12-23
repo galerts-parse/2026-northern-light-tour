@@ -391,7 +391,7 @@ function renderTourPackageView(payload, activeRoute) {
       </div>
       ${currentRouteKey === 'routeC' ? `
         <div style="margin-top: 10px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 12px; font-size: 0.84rem; color: #334155;">
-          <strong>Confirmed & Paid Updates:</strong> ✅ Kiruna Huskies (Dec 16, 09:00–13:30) • ✅ Visit Abisko Snowmobile (Dec 18, 13:30) • ✅ Crow Creek Cabins Inari (Dec 19–20) • ✅ Kirkenes King Crab Safari, Russian Border & Norway Shopping (Dec 20) • ✅ Gold Digger's Timber Inari/Ivalo (Dec 20–22) • ✅ Lampivaara Amethyst Mine (Dec 22, €156).
+          <strong>Confirmed & Paid Updates:</strong> ✅ Kiruna Huskies (Dec 16, 09:00–13:30) • ✅ Visit Abisko Snowmobile (Dec 18, 13:30) • ✅ Crow Creek Cabins Inari (Dec 19–20) • ✅ Kirkenes King Crab Safari, Russian Border & Norway Shopping (Dec 20) • ✅ Gold Digger's Timber Inari/Ivalo (Dec 20–22) • ✅ Lampivaara Amethyst Mine (Dec 22, €156) • ✅ Scandic Grand Central Helsinki (Dec 26–27, SGD 123) • ✅ Rixwell Collection Savoy Boutique Hotel Tallinn (Dec 27–28, SGD 88).
         </div>
       ` : ''}
     `;
@@ -612,11 +612,10 @@ function renderTourPackageView(payload, activeRoute) {
             <span class="badge-tag confirmed">✅ Confirmed</span>
           </div>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 6px; margin-top: 6px; font-size: 0.82rem; color: #334155;">
-            <div><strong>Booking Agency:</strong> Booking.com (Conf: 6224.239.118)</div>
-            <div><strong>Address:</strong> 13 Vilhonkatu, Kluuvi, 00100 Helsinki, Finland</div>
+            <div><strong>Booking Status:</strong> Confirmed (SGD 123)</div>
+            <div><strong>Address:</strong> Vilhonkatu 13, Kluuvi, 00100 Helsinki, Finland</div>
             <div><strong>Hotel Phone:</strong> +358 300 308401</div>
-            <div><strong>Check-in:</strong> Sat, Dec 26 @ 16:00</div>
-            <div><strong>Check-out:</strong> Sun, Dec 27 @ 12:00 PM</div>
+            <div><strong>Stay Dates:</strong> Sat, Dec 26 – Sun, Dec 27 (1 Night)</div>
           </div>
         </div>
       `;
@@ -624,15 +623,13 @@ function renderTourPackageView(payload, activeRoute) {
       accDetails = `
         <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px; margin-top: 6px;">
           <div style="font-weight: 700; color: #15803d; font-size: 0.85rem; display: flex; justify-content: space-between; align-items: center;">
-            <span><i class="fa-solid fa-building-user"></i> Tallinn City Apartments - Town Hall Square</span>
+            <span><i class="fa-solid fa-hotel"></i> Rixwell Collection Savoy Boutique Hotel</span>
             <span class="badge-tag confirmed">✅ Confirmed</span>
           </div>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 6px; margin-top: 6px; font-size: 0.82rem; color: #334155;">
-            <div><strong>Booking Agency:</strong> Booking.com (Conf: 6719.652.299)</div>
-            <div><strong>Address:</strong> Kullasepa Street 11, Tallinn City-Centre, 10132 Tallinn, Estonia</div>
-            <div><strong>Hotel Phone:</strong> +372 525 5321</div>
-            <div><strong>Check-in:</strong> Sun, Dec 27 @ 16:00</div>
-            <div><strong>Check-out:</strong> Mon, Dec 28 @ 12:00 PM</div>
+            <div><strong>Booking Status:</strong> Confirmed (SGD 88)</div>
+            <div><strong>Address:</strong> Suur-Karja 17, 10140 Tallinn, Estonia</div>
+            <div><strong>Stay Dates:</strong> Sun, Dec 27 – Mon, Dec 28 (1 Night)</div>
           </div>
         </div>
       `;
